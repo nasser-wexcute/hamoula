@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إدارة السائقين والتنقلات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script>try{const m=localStorage.getItem('fleet-proto-1-mode');if(m==='dark'||m==='light')document.documentElement.dataset.mode=m}catch{}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#101114);--panel:light-dark(#fff,#1a1c21);--soft:light-dark(#f1f0eb,#25282f);
+--ink:light-dark(#17191e,#f3f2ee);--mute:light-dark(#62646c,#a9acb5);--line:light-dark(#e6e4dc,#2d3038);--field:light-dark(#8d8f96,#646975);
+--blue:light-dark(#0b57c9,#86b3ff);--yel:#ffc91f;--road:light-dark(#3a3d45,#25272d);
+--red:light-dark(#b8261f,#ff9a90);--okbg:light-dark(#e2edff,#1b2f52);--waybg:light-dark(#fff0bd,#43370c);--wayink:light-dark(#614800,#ffdd70);
+--sky1:light-dark(#79c3f5,#0f1d3d);--sky2:light-dark(#d9effb,#34467a);--far:light-dark(#b3d3e6,#273864);--mid:light-dark(#8db7d1,#1c2a50);--verge:light-dark(#a8cc8c,#22382f);--wall:light-dark(#f3f5f6,#2c3658);--roof:light-dark(#4d86bb,#1c2647);--door:light-dark(#b9c6d1,#1f2846);--lit:light-dark(#8fbbd8,#ffd66b);--steel:light-dark(#e08a2c,#8a5a2a);--c1:light-dark(#d0603f,#74382b);--c2:light-dark(#3f7fc4,#264a7c);--c3:light-dark(#e9b93d,#86692a);--c4:light-dark(#3d9a8c,#23584f);--leaf:light-dark(#6fa65a,#1b3029);--sun:light-dark(#fff3c4,#f4f0dc);
+--sh:0 1px 2px light-dark(#1b1c2010,#0005),0 8px 28px -12px light-dark(#1b1c2024,#0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;align-items:start;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:grid;grid-template-columns:256px minmax(0,1fr)}
+h1,h2,.brand{font-family:Alexandria,Tahoma,sans-serif;line-height:1.25;margin:0}
+h1{font-size:36px;font-weight:700}h2{font-size:20px;font-weight:600}p{margin:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:none;padding:0 18px;transition:background .15s,transform .1s}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+aside{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin:14px;margin-inline-end:0;padding:20px 14px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;padding:0 6px 20px;border-bottom:1px solid var(--line)}
+.brand i{background:var(--yel);border-radius:14px;width:52px;height:46px;display:grid;place-items:center}
+.brand .car{width:42px;display:block}
+aside nav{display:grid;gap:8px}
+aside a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px;border-radius:16px;color:var(--mute);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
+aside a .i{box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--soft);transition:background .15s}
+aside a:hover{color:var(--ink);background:var(--soft)}
+aside a[aria-current]{background:var(--waybg);color:var(--ink);font-weight:600}
+aside a[aria-current] .i{background:var(--yel);color:#17191e}
+aside a b{margin-inline-start:auto;font-weight:600;font-size:14px;padding-inline-end:8px}
+.sidefoot{margin-top:auto;padding:0 8px}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);display:flex;align-items:center;gap:14px;padding:14px clamp(16px,2.500vw,32px)}
+.find{position:relative;flex:1;max-width:460px}
+.find svg{position:absolute;inset-inline-start:14px;top:12px;color:var(--mute);pointer-events:none}
+.find input{padding-inline-start:46px;margin:0;background:var(--panel);border-color:var(--line)}
+.mode{padding:0;width:48px;min-height:48px;flex:none;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:50%}.mode:hover{background:var(--soft)}
+.top .mode{margin-inline-start:auto}#login .mode{position:absolute;top:16px;inset-inline-end:16px;z-index:2}
+.me{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;min-height:48px;border-radius:30px;padding:4px;padding-inline-end:18px;background:var(--panel);border:1px solid var(--line)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--h,#0b57c9);color:#fff;display:inline-grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+.me .av{width:38px;height:38px;background:#17191e;color:var(--yel)}
+#menu{display:none;padding:0;width:48px;background:var(--panel);border:1px solid var(--line);flex:none}
+
+section{padding:6px clamp(16px,2.500vw,32px) 48px;max-width:1320px;display:grid;gap:20px}
+.go{background:var(--yel);color:#17191e;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.go:hover{background:#f5b800}
+.ghost{border:1px solid var(--field);font-weight:500;min-height:48px}.ghost:hover{background:var(--soft)}
+.exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-color:var(--field)}.exp .i{width:20px;height:20px}
+.side2{display:flex;gap:12px;flex-wrap:wrap}
+.danger{background:#b8261f;color:#fff;font-weight:600;min-height:48px}
+
+.scene{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 72%);isolation:isolate;box-shadow:var(--sh)}
+.scene>.land{position:absolute;inset:0 0 62px;width:100%;height:calc(100% - 62px);z-index:-1}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding:26px 28px 0}
+.say p{font-size:18px;font-weight:500;margin-top:4px}
+.say .go{background:light-dark(#17191e,#ffc91f);color:light-dark(#fff,#17191e)}.say .go:hover{background:light-dark(#31343c,#f5b800)}
+.cars{display:flex;align-items:flex-end;gap:14px;padding:26px 24px 16px;min-height:150px;overflow-x:auto;scrollbar-width:none;position:relative;background:linear-gradient(transparent calc(100% - 62px),var(--road) 0)}
+.cars::after{content:"";position:absolute;inset:auto 0 9px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 68px);background-size:68px 4px}
+.garage .cars::after{display:none}
+.garage .cars{background:linear-gradient(transparent calc(100% - 62px),var(--road) 0)}
+.unit{flex:none;width:166px;margin-inline:auto;text-align:center;position:relative;z-index:1}
+.tag{display:inline-block;background:var(--panel);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:8px;box-shadow:0 3px 10px #0003;max-width:100%}
+.unit .car{width:142px;display:block;margin:auto}
+.garage .unit{border-inline-end:3px solid transparent}
+.garage .unit::before{content:"";position:absolute;bottom:-16px;height:56px;width:4px;background:#fffc;inset-inline-start:-6px;z-index:-1}
+.garage .unit::after{content:"";position:absolute;bottom:-16px;height:56px;width:4px;background:#fffc;inset-inline-end:-6px;z-index:-1}
+.empty{align-self:flex-end;color:#fff;padding-bottom:4px;font-weight:500}
+@media(prefers-reduced-motion:no-preference){
+.road .cars::after{animation:go 1.4s linear infinite}
+.road .car .b{animation:bob .7s ease-in-out infinite alternate}
+@keyframes go{to{background-position-x:68px}}@keyframes bob{to{transform:translateY(-1.2px)}}
+dialog[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(-40px);opacity:0}}}
+
+.card{background:var(--panel);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px}
+.tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.tabs button{padding:0 16px;color:var(--mute);font-weight:500;border-radius:10px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:600}
+.tabs b{font-weight:600;margin-inline-start:4px}
+.bar select{width:auto;max-width:100%;margin:0;min-height:48px}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;font-size:14px;color:var(--mute);text-align:start;padding:8px 18px;white-space:nowrap}
+td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr:not(.day):hover{background:light-dark(#fbfaf6,#1f2127)}
+.day td{background:var(--soft);font-weight:600;font-size:14px;padding-block:7px}
+.who{display:flex;align-items:center;gap:12px;font-weight:600}
+small{font-size:14px;color:var(--mute);font-weight:400}
+.who small,.t small{display:block}
+.t{white-space:nowrap;font-weight:500}.t small{font-size:13px}
+.num{direction:ltr;unicode-bidi:isolate}
+.veh{display:flex;align-items:center;gap:14px}.veh .car{width:84px;flex:none}
+.st{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:4px 13px;font-size:14px;font-weight:600;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.way{background:var(--waybg);color:var(--wayink)}.ok{background:var(--okbg);color:var(--blue)}
+.path{display:grid;grid-template-columns:auto minmax(56px,1fr) auto;align-items:center;gap:10px;font-weight:600;min-width:210px;white-space:nowrap}
+#tt td,#tt th{padding-inline:11px}@media(min-width:981px){#dt td,#dt th{padding-inline:9px}#dt td:first-child,#dt th:first-child{padding-inline-start:18px}#dt .who,#dt .veh{white-space:nowrap}#dt .veh{gap:10px}#dt .veh .car{width:74px}#lt td,#lt th{padding-inline:10px}#lt td:first-child,#lt th:first-child{padding-inline-start:20px}#lt .path{min-width:165px}}#tt td:first-child,#tt th:first-child{padding-inline-start:18px}#tt .who{white-space:nowrap}.st+small{display:block;margin-top:3px;padding-inline-start:4px}
+.path i{height:14px;border-radius:7px;background:var(--road);position:relative;display:block}
+.path i::before{content:"";position:absolute;inset:6px 8px;background:repeating-linear-gradient(90deg,#fff9 0 7px,transparent 7px 13px)}
+.path.on i::before{background:repeating-linear-gradient(90deg,var(--yel) 0 7px,transparent 7px 13px)}
+.path i .car{position:absolute;width:42px;bottom:2px;left:50%;transform:translateX(-50%)}
+.path:not(.on) i::after{content:"";position:absolute;left:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:4px solid var(--panel);box-shadow:0 0 0 1.500px var(--blue)}
+.acts{display:flex;gap:2px;justify-content:flex-end}
+.ic{width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
+.ic:hover{background:var(--soft);color:var(--ink)}.ic.del:hover{color:var(--red)}
+.arr{background:var(--yel);color:#17191e;font-weight:600;font-size:14px;padding:0 14px;white-space:nowrap}.arr:hover{background:#f5b800}
+.none{padding:52px 20px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
+.none b{display:block;color:var(--ink);font-size:18px}
+
+label,legend{font-weight:500;font-size:15px}
+input,select{width:100%;min-height:50px;border:1px solid var(--field);border-radius:12px;background:var(--panel);padding:0 14px;font-size:16px;margin-top:6px}
+select{appearance:none;padding-inline-end:40px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888b94' stroke-width='2.200' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat left 15px center}
+input[type=radio]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--blue)}
+input.ltr{direction:ltr;text-align:right}
+form{display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ends{align-items:start}.ends>div{display:grid;gap:12px}
+fieldset{border:0;padding:0;margin:0}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--field);border-radius:12px;min-height:52px;padding:0 14px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--okbg)}
+.err{color:var(--red);font-weight:500;font-size:15px}.err:empty{display:none}
+.foot{display:flex;gap:10px;flex-wrap:wrap}
+dialog{border:0;background:var(--panel);color:var(--ink);padding:0}
+dialog::backdrop{background:#0b0c0f8c}
+.sheet{margin:0;margin-inline-start:auto;width:min(480px,100vw);height:100dvh;max-width:none;max-height:none;overflow:auto;border-start-end-radius:24px;border-end-end-radius:24px}
+.sheet form{padding:24px}
+.show{background:linear-gradient(var(--sky1),var(--sky2) 74%,var(--road) 0);padding:22px 24px 12px;display:grid;gap:12px}
+.show .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:98px}
+.show .car{width:190px}
+.show .to{font-weight:600;font-size:18px}
+.sheet .foot .go{flex:1}.sheet .foot{position:sticky;bottom:0;background:var(--panel);padding-block:14px;margin-bottom:-24px}
+.small{border-radius:20px;width:min(440px,calc(100vw - 32px));padding:26px}.small p{margin:8px 0 22px;color:var(--mute)}
+.cover{padding:26px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:190px;align-content:flex-start}
+.cover .av{width:84px;height:84px;font-size:28px;background:#17191e;color:var(--yel);border:4px solid var(--panel)}
+.cover p{font-weight:500}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.sets .card{padding:24px}.sets h2{margin-bottom:18px}
+.wide2{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.wide2 h2{margin:0!important}.wide2 p{color:var(--mute)}
+.flat{min-height:190px}
+.log{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+#ll{padding:10px;display:grid;gap:4px}
+#ll button{display:flex;align-items:center;gap:12px;text-align:start;padding:8px 10px;min-height:62px;border-radius:14px;font-weight:600}
+#ll button:hover{background:var(--soft)}#ll button[aria-pressed=true]{background:var(--waybg)}
+#ll small{display:block}#ll .none{border:0;padding:24px 8px}
+.prof{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 20px 0}.prof .who{font-size:19px;margin-inline-end:auto}.prof .av{width:56px;height:56px;font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 20px 0;background:var(--soft);border-radius:16px;padding:14px 0}
+.sum div{padding:0 16px}.sum div+div{border-inline-start:1px solid var(--line)}
+.sum dt{font-size:14px;color:var(--mute)}.sum dd{margin:0;font:600 22px/1.4 Alexandria,Tahoma,sans-serif}.sum{margin-block-end:0}
+.role{font-weight:600}.you{background:var(--soft);border-radius:8px;padding:1px 8px;font-size:13px;margin-inline-start:6px;font-weight:500}
+#ud .show{background:var(--waybg);padding-block:22px}
+body:not(.in) aside,body:not(.in) main,body:not(.out) #login{display:none}
+body.out{display:block}
+#login{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 72%);display:grid;grid-template-rows:1fr auto}
+#login .land{position:absolute;inset:auto 0 110px;width:100%;height:min(62%,460px);z-index:-1}
+#login .cars{min-height:0;padding:0 24px 22px;background:linear-gradient(transparent calc(100% - 111px),var(--road) 0);overflow:hidden}
+#login .cars::after{bottom:16px}
+#login .unit{width:250px}#login .unit .car{width:250px}
+.gate{width:min(430px,calc(100% - 32px));margin:32px auto 24px;align-self:center;background:var(--panel);border-radius:24px;padding:26px;box-shadow:0 24px 60px -20px #0007}
+.gate .brand{border:0;padding:0 0 18px}.gate h1{font-size:28px;margin-bottom:16px}
+.demo{background:var(--waybg);border-radius:16px;padding:14px 16px;margin-bottom:20px}
+.demo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 10px}.demo dd{margin:0;font-weight:600}
+.demo button{background:var(--panel);font-weight:600;font-size:15px;padding:0 14px}
+.gate .go{width:100%}
+.pw{position:relative;display:block}.pw input{padding-inline-end:80px}.pw button{position:absolute;inset-inline-end:4px;bottom:3px;padding:0 12px;color:var(--mute);font-size:14px;font-weight:500}
+.sidefoot button{display:flex;align-items:center;gap:10px;width:100%;padding:0 8px;color:var(--mute);font-weight:500}.sidefoot button:hover{background:var(--soft);color:var(--red)}
+#toast{position:fixed;bottom:22px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#17191e;color:#fff;border:1px solid #4a4d57;border-radius:16px;padding:6px 20px;display:flex;align-items:center;gap:12px;min-height:54px;z-index:9;box-shadow:0 12px 32px #0005}
+#toast button{color:var(--yel);font-weight:600}
+#shade{display:none}
+
+@media(max-width:1200px){
+body{grid-template-columns:minmax(0,1fr)}
+#menu{display:grid;place-items:center}
+aside{position:fixed;inset-block:0;inset-inline-start:0;top:0;width:280px;margin:10px;height:auto;z-index:20;visibility:hidden;transform:translateX(110%);transition:transform .2s,visibility .2s}
+.open aside{transform:none;visibility:visible}
+.open #shade{display:block;position:fixed;inset:0;background:#0b0c0f8c;z-index:15}
+}
+@media(max-width:980px){
+thead{display:none}
+tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
+tr.day{display:block;padding:0}tr.day td{padding:7px 18px;display:block}#tt td:not([colspan]){padding-inline:0}
+td{border:0;padding:0}
+td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px;display:block;margin-bottom:2px}
+td.wide{grid-column:1/-1}.path{min-width:0}
+td.end{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px}
+}
+@media(max-width:980px){.log{grid-template-columns:minmax(0,1fr)}#ll{display:flex;overflow-x:auto}#ll button{flex:none}}
+@media(max-width:600px){.sum{grid-template-columns:1fr 1fr;gap:14px 0}.sum div:nth-child(3){border:0}}
+@media(max-width:760px){.sets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gate{margin-top:76px}.me{padding:4px}.me span:last-child{display:none}h1{font-size:30px}.say{padding:20px 20px 0}.say .go{width:100%}.tabs{width:100%}.tabs button{flex:1;padding:0 4px}.bar select{width:100%}.cars{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mob{display:none!important}
+/* الموبايل: شكل تطبيق */
+@media(max-width:760px){
+.mob{display:revert!important}small.mob{display:block!important}.desk{display:none!important}
+#menu,#shade{display:none!important}
+main{padding-bottom:104px}
+.top{position:static;flex-wrap:wrap;gap:12px 10px;padding:12px 16px}
+.top .brand{display:flex!important;border:0;padding:0;font-size:20px;gap:10px}.top .brand i{width:46px;height:42px}.top .brand .car{width:37px}
+.top .find{order:9;flex:1 0 100%;max-width:none}
+.me{padding:4px}.me span:last-child{display:none}
+section{padding:0 16px 20px;gap:14px}
+aside{position:fixed;inset:auto 0 0;top:auto;width:auto;height:auto;margin:0;padding:7px 6px 9px;border-radius:22px 22px 0 0;border-width:1px 0 0;visibility:visible;transform:none;transition:none;z-index:8;overflow:visible;box-shadow:0 -8px 28px -14px #0006}
+aside .brand,aside .sidefoot,aside a b{display:none}
+.typing aside,.typing .say .go{display:none}
+aside nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+aside a{flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:0;font-size:12.5px;line-height:1.3;white-space:nowrap}
+aside a .i{width:54px;height:32px;padding:5px;border-radius:16px;background:none}
+aside a[aria-current],aside a:hover{background:none}
+aside a[aria-current]{color:var(--ink)}
+h1{font-size:27px}.say{padding:18px 20px 0}.say p{font-size:16px}
+.cars{min-height:124px;padding-top:14px}.flat{min-height:150px}
+.say .go{position:fixed;width:auto;bottom:92px;inset-inline-end:16px;z-index:7;width:58px;height:58px;border-radius:50%;padding:0;gap:0;font-size:0;background:var(--ink);color:var(--panel);box-shadow:0 10px 24px -6px #0009}.say .go svg{width:26px;height:26px}
+.land{left:-90px!important;width:calc(100% + 90px)!important}.cover .land{left:-200px!important;width:calc(100% + 200px)!important}#login .land{left:0!important;width:100%!important}
+.list,#ll{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.bar{padding:0 0 12px}.tabs{width:100%;background:var(--panel);border:1px solid var(--line)}.tabs button{flex:1;padding:0 6px;font-size:15px}.bar select{width:auto;flex:1}.side2{width:100%;flex-wrap:nowrap}.bar>.exp{width:100%}.bar h2+.exp{width:auto}
+.box{overflow:visible}
+table,tbody{display:block}
+tbody{display:grid;gap:10px}
+tr:not(.day){background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;padding:14px 14px 12px;gap:12px 10px;box-shadow:var(--sh);align-items:center}
+tbody tr:not(.day):hover{background:var(--panel)}
+tr.day{border:0}tr.day td{background:none;padding:6px 4px 0;font-size:15px}
+.none{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+td.end{border:0;padding:0;grid-column:auto}.who small{font-size:14px}
+#dt tr,#ut tr{grid-template-columns:minmax(0,1fr) auto}
+#dt td::before,#ut td::before{content:none!important}
+#dt td:nth-child(1){grid-area:1/1}#dt td:nth-child(4){grid-area:1/2;align-self:start}#dt td:nth-child(2){grid-area:2/1}#dt td:nth-child(3){display:none}#dt td:nth-child(5){grid-area:2/2}
+#dt .veh .car{width:66px}#dt .veh{gap:10px;font-size:15px}
+#ut td:nth-child(1){grid-area:1/1}#ut td:nth-child(4){grid-area:1/2;align-self:start}#ut td:nth-child(2){grid-area:2/1}#ut td:nth-child(3){grid-area:2/2}
+#ut .role{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px}
+#tt tr:not(.day){grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px}
+#tt td:nth-child(1):not([colspan]){grid-area:1/1/2/3}#tt td:nth-child(5){grid-area:1/3;text-align:center}#tt td:nth-child(5)::before{content:none}
+#tt td:nth-child(2){grid-area:2/1/3/4}#tt td:nth-child(3){grid-area:3/1}#tt td:nth-child(4){grid-area:3/2}#tt td:nth-child(6){grid-area:3/3}
+#tt td.go4{grid-area:4/1/5/4}#tt td.go4::before{content:none}.go4 .arr{width:100%;min-height:48px;font-size:16px}
+#tt .st+small{padding:0}
+#lt tr{grid-template-columns:repeat(3,auto)}#lt td.wide{grid-column:1/-1}
+#ll{overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;gap:8px;scrollbar-width:none}
+#ll button{background:var(--panel);border:1px solid var(--line)}#ll button[aria-pressed=true]{background:var(--waybg);border-color:var(--yel)}
+.prof{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px}
+.sum{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 20px 20px}.sum dd{font-size:20px}
+.cover{padding:18px 20px;min-height:0;padding-bottom:34px;flex-wrap:nowrap;gap:14px}.cover .av{width:64px;height:64px;font-size:22px}.cover h1{font-size:24px}
+.sets{gap:14px}.sets .card{padding:18px}.sets .go,.sets .ghost,.sets .danger{width:100%}
+.sheet{width:100vw;height:fit-content;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+.show{padding:22px 20px 10px;position:relative}.show::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--ink);opacity:.35}
+.show .row{min-height:76px}.show .car{width:140px}
+.sheet form{padding:18px 20px;gap:14px}.sheet .foot{margin-bottom:-18px}
+#toast{bottom:158px}
+@keyframes in{from{transform:translateY(60px);opacity:0}}
+}
+</style>
+</head>
+<body>
+<div id="login" class="road"><svg class="land"></svg><button type="button" class="mode" data-act="mode"></button>
+  <div class="gate">
+    <div class="brand"><i id="logo2"></i>حمولة</div>
+    <h1>تسجيل الدخول</h1>
+    <div class="demo"><b>بيانات الدخول</b><dl><dt>رقم الموبايل</dt><dd><span class="num" id="h-phone"></span></dd><dt>كلمة المرور</dt><dd id="h-pw"></dd></dl><button type="button" data-act="demo" id="h-btn"></button></div>
+    <form id="flog" novalidate>
+      <label>رقم الموبايل<input id="l-phone" class="ltr" type="tel" autocomplete="username"></label>
+      <label>كلمة المرور<span class="pw"><input id="l-password" type="password" autocomplete="current-password"><button type="button" data-act="peek" aria-pressed="false">إظهار</button></span></label>
+      <p class="err" role="alert"></p><button class="go">دخول</button>
+    </form>
+  </div>
+  <div class="cars" id="lorry"></div>
+</div>
+<aside id="side">
+  <div class="brand"><i id="logo"></i>حمولة</div>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="#drivers"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 14c2.500 1 4 3.500 4 7"/></svg>السائقين<b id="nd"></b></a>
+    <a href="#trips"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h7.500"/></svg>التنقلات<b id="nt"></b></a>
+    <a href="#log"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/></svg><span class="desk">سجل السائقين</span><span class="mob">السجل</span></a>
+    <a href="#users"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><circle cx="12" cy="10" r="2.500"/><path d="M7.500 17c.5-2.500 2.300-3.500 4.500-3.500s4 1 4.500 3.500"/></svg>المستخدمين<b id="nu"></b></a>
+    <a href="#account"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>الإعدادات</a>
+  </nav>
+  <div class="sidefoot"><button data-act="logout"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></svg>تسجيل الخروج</button></div>
+</aside>
+<div id="shade"></div>
+<main>
+  <header class="top">
+    <div class="brand mob"><i id="logo3"></i>حمولة</div>
+    <button id="menu" aria-label="فتح القائمة" aria-controls="side" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="find" id="findbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4 4"/></svg><input id="q" type="search" aria-label="بحث"></div>
+    <button type="button" class="mode" data-act="mode"></button>
+    <a class="me" href="#account"><span class="av" id="meav"></span><span id="mename"></span></a>
+  </header>
+
+  <section id="v-drivers">
+    <div class="scene garage"><svg class="land"></svg>
+      <div class="say"><div><h1>السائقين</h1><p id="ds"></p></div><button class="go" data-act="newd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة سائق</button></div>
+      <div class="cars" id="dc"></div></div>
+    <div class="card list"><div class="bar"><div class="tabs" id="dtabs"></div><button class="ghost exp" data-act="exp" data-id="d"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div><div class="box" id="dt"></div></div>
+  </section>
+
+  <section id="v-trips" hidden>
+    <div class="scene road"><svg class="land"></svg>
+      <div class="say"><div><h1>التنقلات</h1><p id="ts"></p></div><button class="go" data-act="newt"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>تسجيل رحلة</button></div>
+      <div class="cars" id="tc"></div></div>
+    <div class="card list"><div class="bar"><div class="tabs" id="tabs"></div><div class="side2"><select id="fd" aria-label="تصفية حسب السائق"></select><button class="ghost exp" data-act="exp" data-id="t"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div></div><div class="box" id="tt"></div></div>
+  </section>
+
+  <section id="v-log" hidden>
+    <div class="scene road"><svg class="land"></svg>
+      <div class="say"><div><h1>سجل السائقين</h1><p>رحلات كل سائق ووقته على الطريق</p></div></div>
+      <div class="cars" id="lc"></div></div>
+    <div class="log"><div class="card" id="ll" role="group" aria-label="اختيار السائق"></div>
+      <div class="card list"><div id="lp"></div><div class="bar"><div class="tabs" id="ltabs"></div><button class="ghost exp" data-act="exp" data-id="l"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div><div class="box" id="lt"></div></div></div>
+  </section>
+
+  <section id="v-users" hidden>
+    <div class="scene flat"><svg class="land" style="inset:0;height:100%"></svg>
+      <div class="say"><div><h1>المستخدمين</h1><p id="us"></p></div><button class="go" data-act="newu"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة مستخدم</button></div></div>
+    <div class="card list"><div class="bar"><h2>كل المستخدمين</h2><button class="ghost exp" data-act="exp" data-id="u"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div><div class="box" id="ut"></div></div>
+  </section>
+
+  <section id="v-account" hidden>
+    <div class="scene cover"><svg class="land" style="inset:0;height:100%"></svg><span class="av" id="cav"></span><div><h1>إعدادات الحساب</h1><p id="cname"></p></div></div>
+    <div class="sets">
+      <div class="card"><h2>بياناتي</h2><form id="fme" novalidate>
+        <label>الاسم<input id="me-name" autocomplete="name"></label>
+        <label>رقم الموبايل<input id="me-phone" class="ltr" type="tel" autocomplete="tel"></label>
+        <label>البريد الإلكتروني<input id="me-mail" class="ltr" type="email" autocomplete="email"></label>
+        <p class="err" role="alert"></p><div class="foot"><button class="go">حفظ البيانات</button></div></form></div>
+      <div class="card"><h2>كلمة المرور</h2><form id="fpw" novalidate>
+        <label>كلمة المرور الحالية<input id="pw-old" type="password" autocomplete="current-password"></label>
+        <label>كلمة المرور الجديدة (8 حروف أو أرقام على الأقل)<input id="pw-new" type="password" autocomplete="new-password"></label>
+        <label>تأكيد كلمة المرور الجديدة<input id="pw-two" type="password" autocomplete="new-password"></label>
+        <p class="err" role="alert"></p><div class="foot"><button class="go">تغيير كلمة المرور</button></div></form></div>
+      <button class="danger mob" data-act="logout">تسجيل الخروج</button>
+      <div class="card wide2"><div><h2>البيانات المحفوظة</h2><p>التعديلات وكلمة المرور محفوظين على المتصفح ده بس، فمتكتبش كلمة مرور بتستخدمها في مكان تاني.</p></div><div class="foot"><button class="ghost exp" data-act="exp" data-id="all"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير كل البيانات Excel</button><button class="ghost" data-act="reset">استرجاع البيانات الأصلية</button></div></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dd" class="sheet" aria-labelledby="ddh"><div class="show"><h2 id="ddh"></h2><div class="row" id="dprev"></div></div><form id="fdr" novalidate>
+  <label>اسم السائق<input id="d-name" autocomplete="off"></label>
+  <label>رقم الموبايل<input id="d-phone" class="ltr" type="tel" autocomplete="off"></label>
+  <p class="err" role="alert"></p><div class="foot"><button class="go">حفظ</button><button type="button" class="ghost" data-act="close">إلغاء</button></div>
+</form></dialog>
+
+<dialog id="td" class="sheet" aria-labelledby="tdh"><div class="show"><h2 id="tdh"></h2><div class="row" id="tprev"></div></div><form id="ftr" novalidate>
+  <label>السائق<select id="t-driver"></select></label>
+  <div class="two ends">
+    <div><label>من<select id="t-from"></select></label><label id="b-from">اسم مكان الخروج<input id="t-from2" autocomplete="off"></label></div>
+    <div><label>إلى<select id="t-to"></select></label><label id="b-to">اسم مكان الوصول<input id="t-to2" autocomplete="off"></label></div>
+  </div>
+  <label>خرج إمتى<input id="t-dep" type="datetime-local"></label>
+  <fieldset><legend>وصل ولا لسه؟</legend><div class="pick"><label><input type="radio" name="arrived" id="t-no"> لسه في الطريق</label><label><input type="radio" name="arrived" id="t-yes"> وصل</label></div></fieldset>
+  <label id="arrbox">وصل إمتى<input id="t-arr" type="datetime-local"></label>
+  <p class="err" role="alert"></p><div class="foot"><button class="go">حفظ</button><button type="button" class="ghost" data-act="close">إلغاء</button></div>
+</form></dialog>
+
+<dialog id="ud" class="sheet" aria-labelledby="udh"><div class="show"><h2 id="udh"></h2></div><form id="fus" novalidate>
+  <label>الاسم<input id="u-name" autocomplete="off"></label>
+  <label>البريد الإلكتروني<input id="u-mail" class="ltr" type="email" autocomplete="off"></label>
+  <label>رقم الموبايل<input id="u-phone" class="ltr" type="tel" autocomplete="off"></label>
+  <label>الصلاحية<select id="u-role"><option>مدير</option><option>مشرف حركة</option><option>مشاهدة فقط</option></select></label>
+  <p id="u-can" style="color:var(--mute);margin-top:-10px"></p>
+  <p class="err" role="alert"></p><div class="foot"><button class="go">حفظ</button><button type="button" class="ghost" data-act="close">إلغاء</button></div>
+</form></dialog>
+
+<dialog id="cd" class="small" aria-labelledby="cdh"><h2 id="cdh"></h2><p id="cdp"></p><div class="foot"><button class="danger" id="cdy"></button><button class="ghost" data-act="close">إلغاء</button></div></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="tu">تراجع</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i), KEY='fleet-proto-1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const stamp=(d=new Date())=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const ago=m=>stamp(new Date(Date.now()-m*6e4));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const seed=()=>({
+ me:{name:'مدير النظام',phone:'01005550100',mail:'admin@example.com'},
+ drivers:[
+  ['d1','محمود عبد الرحمن','01005550142'],
+  ['d2','كريم السيد','01115550178'],
+  ['d3','حسن إبراهيم','01225550119'],
+  ['d4','ياسر فتحي','01005550163'],
+  ['d5','عمرو شعبان','01555550187']
+ ].map(([id,name,phone])=>({id,name,phone,car:'لوري صندوق'})),
+ routes:[['القاهرة','الإسكندرية'],['القاهرة','الغربية'],['الجيزة','الفيوم'],['القاهرة','السويس'],['الدقهلية','دمياط']],
+ trips:[
+  ['d1',0,95,null],['d3',3,40,null],['d2',1,260,155],['d4',2,420,325],
+  ['d1',0,7300,7110],['d2',3,10200,10085],['d3',2,14600,14490],['d4',1,20300,20195],['d5',4,24500,24425],['d1',3,31800,31690],['d5',0,1500,1310],['d2',4,1720,1645],['d1',1,2950,2850],['d4',3,3120,3005]
+ ].map(([d,r,dep,arr],i)=>({id:'t'+i,d,r,dep:ago(dep),arr:arr===null?'':ago(arr)}))
+});
+const users0=()=>[['u1','سارة منير','sara@example.com','01005550121','مشرف حركة'],['u2','طارق حلمي','tarek@example.com','01115550134','مشرف حركة'],['u3','نهى جمال','noha@example.com','01225550156','مشاهدة فقط'],['u4','وليد عزت','waleed@example.com','01555550172','مشاهدة فقط']].map(([id,name,mail,phone,role])=>({id,name,mail,phone,role}));
+const build=()=>{const s=seed();s.users=users0();s.pw='12345678';s.places=[];s.trips=s.trips.map(t=>({id:t.id,driver:t.d,name:s.drivers.find(x=>x.id===t.d).name,from:s.routes[t.r][0],to:s.routes[t.r][1],dep:t.dep,arr:t.arr}));delete s.routes;return s};
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch{} S=S||build(); S.users=S.users??users0();
+const GOV=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
+// الأماكن اللي مش محافظات: المضافة قبل كده أو الموجودة في الرحلات
+S.places=S.places??(S.routes||[]).flat(); delete S.routes;
+const extras=()=>[...new Set([...S.places,...S.trips.flatMap(t=>[t.from,t.to])])].filter(p=>!GOV.includes(p));
+// تسجيل دخول تجريبي على المتصفح بس: كلمة المرور متخزنة كنص عادي، ومينفعش يتستخدم كده في الموقع الحقيقي
+const isDark=()=>{const e=document.documentElement.dataset,m=e.mode||e.theme;return m?m==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function modeIcon(){const d=isDark();document.documentElement.toggleAttribute('data-dark',d);const t=d?'تشغيل الوضع الفاتح':'تشغيل الوضع الداكن';document.querySelectorAll('.mode').forEach(b=>{b.title=t;b.setAttribute('aria-label',t);
+ b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>':'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>'}</svg>`})}
+modeIcon();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{modeIcon();bars()});
+new MutationObserver(()=>{modeIcon();bars()}).observe(document.documentElement,{attributeFilter:['data-theme','data-mode']});
+const PW='12345678',SKEY=KEY+'-session'; S.pw=S.pw??PW;
+let signed=false; try{signed=localStorage.getItem(SKEY)==='1'}catch{}
+const setSigned=v=>{signed=v;try{v?localStorage.setItem(SKEY,'1'):localStorage.removeItem(SKEY)}catch{}gate()};
+// داخل تطبيق الموبايل: لون شريط الحالة والشريط السفلي، وزرار الرجوع
+function bars(){
+ if(!window.Native)return;const c=getComputedStyle(document.documentElement),v=n=>{const x=c.getPropertyValue(n).trim();return x.length===4?'#'+[...x.slice(1)].map(k=>k+k).join(''):x};
+ Native.bars(signed?v('--bg'):v('--sky1'),signed?v('--panel'):v('--road'),isDark(),!signed||isDark());
+}
+window.appBack=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}if(signed&&view!=='drivers'){location.hash='drivers';return true}return false};
+const typing=e=>document.body.classList.toggle('typing',e.type==='focusin'&&matchMedia('(pointer:coarse)').matches&&/^(INPUT)$/.test(e.target.tagName)&&e.target.type!=='radio');
+addEventListener('focusin',typing);addEventListener('focusout',typing);
+function gate(){
+ bars();
+ document.body.classList.toggle('in',signed);document.body.classList.toggle('out',!signed);
+ const std=S.pw===PW;$('h-phone').textContent=S.me.phone;$('h-pw').textContent=std?PW:'الجديدة اللي إنت غيّرتها';$('h-btn').textContent=std?'املأ البيانات':'رجّع كلمة المرور '+PW;
+}
+S.drivers.forEach(d=>d.car='لوري صندوق');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let view='drivers',tab='all',edit=null,undo=null,timer,yes=null;
+
+const day=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'short',day:'numeric',month:'short'});
+const hour=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+const mins=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/6e4));
+const dur=m=>{const h=Math.floor(m/60);return [h&&h+' س',(m%60||!h)&&m%60+' د'].filter(Boolean).join(' ')};
+const span=(a,b)=>dur(mins(a,b));
+const ini=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join(' ');
+const driver=id=>S.drivers.find(d=>d.id===id), nameOf=t=>driver(t.driver)?.name||t.name;
+const openTrip=(id,not)=>S.trips.find(t=>t.driver===id&&!t.arr&&t.id!==not);
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const hit=(...f)=>norm(f.join(' ')).includes(norm($('q').value.trim()));
+const PEN='<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>',BIN='<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+// رسومات العربيات: كلها باصة ناحية الشمال (اتجاه السير)
+// كل العربيات لوري صندوق
+const LORRY='لوري صندوق';
+const car=()=>{const c='#2f7de0',box='<rect x="38" y="3" width="78" height="39" rx="2.500" fill="#fbfaf5" stroke="#17191e55"/><path d="M38 28h78v6H38z" fill="#2f7de0"/><path d="M108 4v37" stroke="#0003" stroke-width="1.500"/>';const wh=n=>`<circle cx="${n}" cy="47" r="8" fill="#202227"/><circle cx="${n}" cy="47" r="4" fill="#d5d7dc"/><circle cx="${n}" cy="47" r="1.400" fill="#6a6d76"/>`;
+ return `<svg class="car" viewBox="0 0 120 58" aria-hidden="true"><ellipse cx="60" cy="54.500" rx="57" ry="3" fill="#0004"/><path d="M8 41h107v5H8z" fill="#2b2e35"/><g class="b">${box}<path d="M4 44V25q0-3 1-5l4-10q2-4 6-4h16q4 0 4 4v34z" fill="${c}" stroke="#17191e66"/><path d="M8 23l4-10q1-2 3-2h6v12z" fill="#2a3d52"/><path d="M24 11h7v12h-7z" fill="#2a3d52"/><path d="M22.500 8v34M26 28h4" stroke="#0004" stroke-width="1.300"/><path d="M4 38h31v6H4z" fill="#0002"/><rect x="3" y="32" width="5" height="4.500" rx="1.500" fill="#fff0a8" stroke="#0003"/><path d="M113 36h3v5h-3z" fill="#c7271f"/></g>${wh(20)}${wh(84)}${wh(102)}</svg>`};
+// ساحة شحن: مخازن وحاويات وونش
+const box=(x,y,c)=>`<rect x="${x}" y="${y}" width="60" height="22" fill="var(--c${c})"/><path d="M${[10,20,30,40,50].map(i=>`${x+i} ${y+3}v16`).join('M')}" stroke="#0002" stroke-width="2"/>`;
+const store=(x,w,y,n)=>{const g=w/n;return `<rect x="${x}" y="${y}" width="${w}" height="${214-y}" fill="var(--wall)"/><path d="M${x-6} ${y}h${w+12}v-9l-8-7H${x+2}l-8 7z" fill="var(--roof)"/>`+Array.from({length:n},(_,i)=>{const a=x+i*g+g*.18,b=g*.64;return `<rect x="${a}" y="${y+10}" width="${b}" height="7" fill="var(--lit)"/><rect x="${a}" y="${y+26}" width="${b}" height="${188-y}" fill="var(--door)"/><path d="M${a} ${y+34}h${b}M${a} ${y+42}h${b}M${a} ${y+50}h${b}" stroke="#0000001f" stroke-width="1.500"/>`}).join('')};
+const tree=(x,k)=>`<path d="M${x-1.5} 190h3v24h-3z" fill="#6b523c"/><ellipse cx="${x}" cy="${190-k/3}" rx="${k*.7}" ry="${k}" fill="var(--leaf)"/>`;
+const lamp=x=>`<path d="M${x} 214V122q0-8 8-8h14" stroke="var(--mid)" stroke-width="3" fill="none"/><path d="M${x+14} 112h16v5h-16z" fill="var(--lit)"/>`;
+const LAND='<circle cx="318" cy="58" r="30" fill="var(--sun)"/><path d="M0 158q150-46 300-20t320-18 300 16 280-24v110H0z" fill="var(--far)"/><path d="M0 188q220-34 460-14t420-8 320 2v54H0z" fill="var(--mid)" opacity=".55"/>'
+ +store(40,220,152,5)+store(850,310,152,7)+tree(292,17)+tree(318,12)+tree(826,15)+tree(1180,18)+lamp(345)+lamp(790)
+ +'<g stroke="var(--steel)" fill="none"><path d="M400 214 412 84M424 214 412 84M536 214 548 84M560 214 548 84" stroke-width="5"/><path d="M372 82h216" stroke-width="9"/><path d="M405 150h14M541 150h14M412 78l68-22 68 22" stroke-width="3"/></g><path d="M462 86v34M498 86v34" stroke="var(--ink)" stroke-width="1.500" opacity=".6"/><path d="M456 80h48v8h-48z" fill="var(--roof)"/>'+box(450,120,1)
+ +box(450,192,2)+box(600,192,3)+box(664,192,1)+box(728,192,2)+box(600,168,2)+box(664,168,4)+box(728,168,3)+box(632,144,1)
+ +'<path d="M0 212h1200v40H0z" fill="var(--verge)"/><path d="M0 226h1200v26H0z" fill="#0000000f"/>';
+document.querySelectorAll('.land').forEach(s=>{s.setAttribute('viewBox','0 0 1200 240');s.setAttribute('preserveAspectRatio','xMidYMax slice');s.setAttribute('aria-hidden','true');s.innerHTML=LAND});
+$('logo').innerHTML=$('logo2').innerHTML=$('logo3').innerHTML=car();$('lorry').innerHTML=`<div class="unit">${car()}</div>`;
+const HUE=['#0b57c9','#a63d2f','#166e67','#7a4a12','#6a3f96','#34508a'];
+const av=n=>`<span class="av" style="--h:${HUE[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%HUE.length]}">${esc(ini(n))}</span>`;
+const acts=(k,id,n)=>`<button class="ic" data-act="edit${k}" data-id="${esc(id)}" aria-label="تعديل ${esc(n)}" title="تعديل">${PEN}</button><button class="ic del" data-act="del${k}" data-id="${esc(id)}" aria-label="حذف ${esc(n)}" title="حذف">${BIN}</button>`;
+const table=(h,rows,a,b)=>rows.length?`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<div class="none"><b>${a}</b>${b}</div>`;
+const tabsOf=(act,cur,list)=>list.map(([k,l,n])=>`<button data-act="${act}" data-id="${k}" aria-pressed="${cur===k}">${l} <b>${n}</b></button>`).join('');
+const put=(id,h)=>{if($(id)._h!==h)$(id).innerHTML=$(id)._h=h};
+const count=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+' '+few:n+' '+many;
+const dayName=s=>{const d=new Date(s),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===new Date().toDateString()?'النهارده':d.toDateString()===y.toDateString()?'إمبارح':day.format(d)};
+const shown={};
+let dtab='all',ltab='all',sel=null;
+const CAN={'مدير':'كل الصفحات، وإدارة المستخدمين.','مشرف حركة':'السائقين والتنقلات والسجل، إضافة وتعديل.','مشاهدة فقط':'بيشوف البيانات من غير تعديل.'};
+const HIST='<svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/></svg>';
+function drawUsers(){
+ $('nu').textContent=S.users.length+1;
+ const all=[{id:'',...S.me,role:'مدير'},...S.users];
+ $('us').textContent=count(all.length,'مستخدم واحد','مستخدمين اتنين','مستخدمين','مستخدم')+' على النظام';
+ const b=all.filter(u=>hit(u.name,u.mail,u.phone,u.role));
+ $('ut').innerHTML=table(['المستخدم','الموبايل','الصلاحية',''],(shown.u=b).map(u=>`<tr>
+  <td class="wide"><span class="who">${av(u.name)}<span>${esc(u.name)}${u.id?'':'<span class="you">إنت</span>'}<small>${esc(u.mail)}</small></span></span></td>
+  <td data-l="الموبايل"><span class="num">${esc(u.phone)}</span></td>
+  <td data-l="الصلاحية"><span class="role">${esc(u.role)}</span></td>
+  <td class="end"><div class="acts">${u.id?acts('u',u.id,u.name):`<button class="ic" data-act="mine" aria-label="تعديل حسابي" title="تعديل حسابي">${PEN}</button>`}</div></td></tr>`),'مفيش مستخدم بالبحث ده','جرّب اسم أو إيميل تاني.');
+}
+function drawLog(){
+ // السائق المحذوف بيفضل سجله موجود
+ const ppl=[...S.drivers];S.trips.forEach(t=>{if(!ppl.some(p=>p.id===t.driver))ppl.push({id:t.driver,name:t.name,gone:true})});
+ const list=ppl.filter(p=>hit(p.name,p.phone||''));
+ if(!list.some(p=>p.id===sel))sel=list[0]?.id??null;
+ const n=id=>S.trips.filter(t=>t.driver===id).length;
+ $('ll').innerHTML=list.map(p=>`<button data-act="pick" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}">${av(p.name)}<span>${esc(p.name)}<small>${p.gone?'محذوف، ':''}${n(p.id)?count(n(p.id),'رحلة واحدة','رحلتين','رحلات','رحلة'):'مفيش رحلات'}</small></span></button>`).join('')||'<div class="none">مفيش سائق بالبحث ده</div>';
+ const p=list.find(x=>x.id===sel);
+ put('lc',p&&!p.gone?`<div class="unit">${car()}</div>`:'');
+ const mine=S.trips.filter(t=>t.driver===sel&&p).sort((a,b)=>b.dep.localeCompare(a.dep)),since=d=>ago(d*1440);
+ const by={all:mine,w:mine.filter(t=>t.dep>=since(7)),m:mine.filter(t=>t.dep>=since(30))},rows=shown.l=by[ltab],done=rows.filter(t=>t.arr),sum=done.reduce((a,t)=>a+mins(t.dep,t.arr),0);
+ $('ltabs').innerHTML=tabsOf('ltab',ltab,[['all','كل الفترات',by.all.length],['w','آخر 7 أيام',by.w.length],['m','آخر 30 يوم',by.m.length]]);
+ $('lp').innerHTML=p?`<div class="prof"><span class="who">${av(p.name)}<span>${esc(p.name)}<small>${p.gone?'سائق محذوف':`<span class="num">${esc(p.phone)}</span>، ${esc(p.car)}`}</small></span></span></div>
+  <dl class="sum">${[['الرحلات',rows.length],['وصلت',done.length],['وقت الطريق',done.length?dur(sum):'—'],['متوسط الرحلة',done.length?dur(Math.round(sum/done.length)):'—']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'';
+ $('lt').innerHTML=table(['المسار','خرج','وصل','المدة'],rows.map(t=>{const d=dayName(t.dep),an=t.arr&&dayName(t.arr);return `<tr>
+  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i>${t.arr?'':car()}</i><span>${esc(t.to)}</span></div></td>
+  <td data-l="خرج"><span class="t">${hour.format(new Date(t.dep))}<small>${d}</small></span></td>
+  <td data-l="وصل">${t.arr?`<span class="t">${hour.format(new Date(t.arr))}${an!==d?`<small>${an}</small>`:''}</span>`:'<span class="st way">في الطريق</span>'}</td>
+  <td data-l="المدة"><span class="t">${t.arr?'':'بقاله '}${span(t.dep,t.arr||stamp())}</span></td></tr>`}),'مفيش رحلات في الفترة دي','اختار فترة أو سائق تاني.');
+}
+
+function draw(){
+ const f0=document.activeElement?.closest?.('.tabs button,#ll button'),re=f0&&[f0.dataset.act,f0.dataset.id];
+ $('nd').textContent=S.drivers.length;$('nt').textContent=S.trips.length;
+ $('mename').textContent=$('cname').textContent=S.me.name;$('meav').textContent=$('cav').textContent=ini(S.me.name);
+ const free=S.drivers.filter(d=>!openTrip(d.id)),out=S.trips.filter(t=>!t.arr);
+ $('ds').textContent=!S.drivers.length?'لسه مفيش سائقين':free.length?count(free.length,'سائق واحد متاح','سائقين متاحين','سائقين متاحين','سائق متاح')+' دلوقتي':'كل السائقين في الطريق';
+ $('ts').textContent=out.length?count(out.length,'رحلة واحدة','رحلتين','رحلات','رحلة')+' في الطريق دلوقتي':'مفيش رحلات في الطريق دلوقتي';
+ put('dc',free.map(()=>`<div class="unit">${car()}</div>`).join('')||'<p class="empty">الجراج فاضي</p>');
+ put('tc',out.map(t=>`<div class="unit"><span class="tag">${esc(nameOf(t))}</span>${car()}</div>`).join('')||'<p class="empty">الطريق فاضي</p>');
+
+ const db=S.drivers.filter(d=>hit(d.name,d.phone)),dby={all:db,free:db.filter(d=>!openTrip(d.id)),way:db.filter(d=>openTrip(d.id))};
+ $('dtabs').innerHTML=tabsOf('dtab',dtab,[['all','الكل',dby.all.length],['free','متاح',dby.free.length],['way','في الطريق',dby.way.length]]);
+ $('dt').innerHTML=table(['السائق','العربية','الرحلات','الحالة',''],
+  (shown.d=dby[dtab]).map(d=>{const o=openTrip(d.id);return `<tr>
+  <td class="wide"><span class="who">${av(d.name)}<span>${esc(d.name)}<small class="num">${esc(d.phone)}</small></span></span></td>
+  <td data-l="العربية"><span class="veh">${car()}<span>${esc(d.car)}<small class="mob" style="display:block">${count(S.trips.filter(t=>t.driver===d.id).length,'رحلة واحدة','رحلتين','رحلات','رحلة')}</small></span></span></td>
+  <td data-l="الرحلات"><b>${S.trips.filter(t=>t.driver===d.id).length}</b></td>
+  <td data-l="الحالة">${o?`<span class="st way">رايح ${esc(o.to)}</span>`:'<span class="st ok">متاح</span>'}</td>
+  <td class="end"><div class="acts"><button class="ic" data-act="log" data-id="${esc(d.id)}" aria-label="سجل ${esc(d.name)}" title="السجل">${HIST}</button>${acts('d',d.id,d.name)}</div></td></tr>`}),
+  S.drivers.length?'مفيش سائقين هنا':'لسه مفيش سائقين',S.drivers.length?'غيّر البحث أو التصفية.':'ابدأ بإضافة أول سائق.');
+
+ const f=$('fd').value;
+ $('fd').innerHTML='<option value="">كل السائقين</option>'+S.drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+ $('fd').value=driver(f)?f:'';
+ const base=S.trips.filter(t=>(!$('fd').value||t.driver===$('fd').value)&&hit(nameOf(t),t.from,t.to));
+ const by={all:base,way:base.filter(t=>!t.arr),done:base.filter(t=>t.arr)};
+ $('tabs').innerHTML=tabsOf('tab',tab,[['all','الكل',by.all.length],['way','في الطريق',by.way.length],['done','وصلت',by.done.length]]);
+ let last='';
+ $('tt').innerHTML=table(['السائق','المسار','خرج','وصل','الحالة والمدة',''],
+  (shown.t=[...by[tab]].sort((a,b)=>b.dep.localeCompare(a.dep))).map(t=>{const dn=dayName(t.dep),g=dn!==last?`<tr class="day"><td colspan="6">${dn}</td></tr>`:'';last=dn;
+  const an=t.arr&&dayName(t.arr);return g+`<tr>
+  <td class="wide"><span class="who">${av(nameOf(t))}${esc(nameOf(t))}</span></td>
+  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i>${t.arr?'':car()}</i><span>${esc(t.to)}</span></div></td>
+  <td data-l="خرج"><span class="t">${hour.format(new Date(t.dep))}</span></td>
+  <td data-l="وصل" class="${t.arr?'':'go4'}">${t.arr?`<span class="t">${hour.format(new Date(t.arr))}${an!==dn?`<small>${an}</small>`:''}</span>`:`<button class="arr" data-act="arrive" data-id="${esc(t.id)}">وصل دلوقتي</button>`}</td>
+  <td data-l="الحالة والمدة" class="fit">${t.arr?'<span class="st ok">وصل</span>':'<span class="st way">في الطريق</span>'}<small>${t.arr?'في':'بقاله'} ${span(t.dep,t.arr||stamp())}</small></td>
+  <td class="end"><div class="acts">${acts('t',t.id,'رحلة '+nameOf(t))}</div></td></tr>`}),
+  'مفيش رحلات هنا','غيّر التصفية أو سجّل رحلة جديدة.');
+ drawUsers();drawLog();
+ if(re)document.querySelector(`[data-act="${re[0]}"][data-id="${re[1]}"]`)?.focus();
+}
+function preview(){
+ $('dprev').innerHTML=car();
+ const p=[place('from'),place('to')];
+ $('tprev').innerHTML=car()+`<span class="to" style="margin-bottom:46px">${p[0]||p[1]?esc(p[0]||'…')+' ← '+esc(p[1]||'…'):'من ← إلى'}</span>`;
+}
+const commit=()=>{save();draw()};
+function toast(m,back){clearTimeout(timer);undo=back||null;$('tm').textContent=m;$('tu').hidden=!back;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,back?7000:3500)}
+function fillMe(){$('me-name').value=S.me.name;$('me-phone').value=S.me.phone;$('me-mail').value=S.me.mail}
+const menu=o=>{document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+function route(){
+ const h=location.hash.slice(1),n=['drivers','trips','log','users','account'].includes(h)?h:'drivers';
+ if(n!==view)$('q').value='';view=n;
+ for(const v of['drivers','trips','log','users','account'])$('v-'+v).hidden=v!==n;
+ document.querySelectorAll('aside a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('findbox').hidden=n==='account';$('q').placeholder={trips:'ابحث بالسائق أو المدينة',users:'ابحث بالاسم أو الإيميل أو الصلاحية'}[n]||'ابحث بالاسم أو الموبايل';
+ menu(false);draw();scrollTo(0,0);
+}
+const fail=(f,m,id)=>{f.querySelector('.err').textContent=m;if(id)$(id).focus()};
+
+function driverForm(id){const d=driver(id);edit=id||null;$('ddh').textContent=d?'تعديل بيانات السائق':'إضافة سائق';
+ $('d-name').value=d?.name||'';$('d-phone').value=d?.phone||'';
+ fail($('fdr'),'');preview();$('dd').showModal()}
+function userForm(id){const u=S.users.find(x=>x.id===id);edit=id||null;$('udh').textContent=u?'تعديل بيانات المستخدم':'إضافة مستخدم';
+ $('u-name').value=u?.name||'';$('u-mail').value=u?.mail||'';$('u-phone').value=u?.phone||'';$('u-role').value=u?.role||'مشرف حركة';
+ $('u-can').textContent=CAN[$('u-role').value];fail($('fus'),'');$('ud').showModal()}
+// اختيار المكان: محافظة، أو مكان مضاف، أو اسم جديد
+const placeOpts=()=>{const o=l=>l.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join(''),x=extras();
+ return '<option value="">اختار</option><option value="+">+ مكان تاني</option>'+(x.length?`<optgroup label="أماكن مضافة">${o(x)}</optgroup>`:'')+`<optgroup label="المحافظات">${o(GOV)}</optgroup>`};
+function place(k){const v=$('t-'+k).value;if(v!=='+')return v;const n=$('t-'+k+'2').value.trim().replace(/\s+/g,' ');return [...GOV,...extras()].find(p=>norm(p)===norm(n))||n}
+function toggles(){for(const k of['from','to'])$('b-'+k).hidden=$('t-'+k).value!=='+';$('arrbox').hidden=!$('t-yes').checked}
+function tripForm(id){
+ if(!id&&!S.drivers.length)return toast('أضف سائق الأول عشان تسجّل رحلة');
+ const t=S.trips.find(x=>x.id===id);edit=id||null;$('tdh').textContent=t?'تعديل الرحلة':'تسجيل رحلة';
+ $('t-driver').innerHTML='<option value="">اختار السائق</option>'+S.drivers.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}${openTrip(d.id,id)?' (في الطريق)':''}</option>`).join('')+(t&&!driver(t.driver)?`<option value="${esc(t.driver)}">${esc(t.name)} (محذوف)</option>`:'');
+ $('t-from').innerHTML=$('t-to').innerHTML=placeOpts();$('t-from').value=t?.from||'';$('t-to').value=t?.to||'';
+ $('t-from2').value=$('t-to2').value='';$('t-dep').value=t?.dep||stamp();$('t-arr').value=t?.arr||'';
+ $(t?.arr?'t-yes':'t-no').checked=true;toggles();preview();fail($('ftr'),'');$('td').showModal()}
+function ask(h,p,b,fn){$('cdh').textContent=h;$('cdp').textContent=p;$('cdy').textContent=b;yes=fn;$('cd').showModal()}
+function remove(list,id,msg){const i=S[list].findIndex(x=>x.id===id),x=S[list][i];S[list].splice(i,1);commit();toast(msg,()=>{S[list].splice(i,0,x);commit()})}
+
+// ---- تصدير Excel: ملف xlsx حقيقي من غير مكتبات
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function zip(files){
+ const enc=new TextEncoder(),out=[],dir=[];let pos=0;
+ for(const [name,text] of files){
+  const n=enc.encode(name),d=enc.encode(text);let c=~0;for(const b of d)c=CRC[(c^b)&255]^(c>>>8);c=~c>>>0;
+  const head=(sig,extra)=>{const h=new DataView(new ArrayBuffer(extra?46:30));let o=0;const w2=v=>{h.setUint16(o,v,true);o+=2},w4=v=>{h.setUint32(o,v,true);o+=4};
+   w4(sig);if(extra)w2(20);w2(20);w2(0x800);w2(0);w2(0);w2(0x5C21);w4(c);w4(d.length);w4(d.length);w2(n.length);w2(0);if(extra){w2(0);w2(0);w2(0);w4(0);w4(pos)}return new Uint8Array(h.buffer)};
+  dir.push(head(0x02014B50,true),n);const l=head(0x04034B50,false);out.push(l,n,d);pos+=l.length+n.length+d.length;
+ }
+ const size=dir.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054B50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,pos,true);
+ return new Blob([...out,...dir,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+// sheets: [{name, cols:[[العنوان, العرض, النوع]], rows}]. النوع: نص، n رقم، d تاريخ، h مدة
+function xlsx(sheets){
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org/',M=NS+'spreadsheetml/2006/main',R=NS+'officeDocument/2006/relationships',PR=NS+'package/2006/relationships';
+ const t=v=>esc(String(v).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g,'')),col=i=>String.fromCharCode(65+i),ST={n:3,d:4,h:5};
+ const cell=(v,k,ref)=>v===''||v==null?`<c r="${ref}" s="2"/>`:k?`<c r="${ref}" s="${ST[k]}"><v>${k==='d'?(Date.parse(v+':00Z')-Date.UTC(1899,11,30))/864e5:k==='h'?v/1440:v}</v></c>`:`<c r="${ref}" s="2" t="inlineStr"><is><t xml:space="preserve">${t(v)}</t></is></c>`;
+ const sheet=({cols,rows})=>{const end=col(cols.length-1)+(rows.length+1);return X+`<worksheet xmlns="${M}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="20" customHeight="1"/><cols>${cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c[1]}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1" ht="26" customHeight="1">${cols.map((c,i)=>`<c r="${col(i)}1" s="1" t="inlineStr"><is><t>${t(c[0])}</t></is></c>`).join('')}</row>${rows.map((w,y)=>`<row r="${y+2}">${w.map((v,i)=>cell(v,cols[i][2],col(i)+(y+2))).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${end}"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>`};
+ const line='<border><left/><right/><top/><bottom style="thin"><color rgb="FFE0DED6"/></bottom><diagonal/></border>',al='<alignment horizontal="right" vertical="center"/>',xf=(n,f,g,b)=>`<xf numFmtId="${n}" fontId="${f}" fillId="${g}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`;
+ return zip([
+  ['[Content_Types].xml',X+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+  ['_rels/.rels',X+`<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+  ['xl/workbook.xml',X+`<workbook xmlns="${M}" xmlns:r="${R}"><sheets>${sheets.map((s,i)=>`<sheet name="${t(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${sheets.map((s,i)=>`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${t(s.name)}'!$A$1:$${col(s.cols.length-1)}$${s.rows.length+1}</definedName>`).join('')}</definedNames></workbook>`],
+  ['xl/_rels/workbook.xml.rels',X+`<Relationships xmlns="${PR}">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml',X+`<styleSheet xmlns="${M}"><numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd\\ hh:mm"/><numFmt numFmtId="165" formatCode="[h]:mm"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FF17191E"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFC91F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${line}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(0,1,2,1)}${xf(49,0,0,1)}${xf(0,0,0,1)}${xf(164,0,0,1)}${xf(165,0,0,1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+  ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheet(s)])]);
+}
+const SHEET={
+ d:l=>({name:'السائقين',cols:[['السائق',26],['الموبايل',18],['العربية',16],['عدد الرحلات',15,'n'],['الحالة',15],['رايح على',20]],rows:l.map(d=>{const o=openTrip(d.id);return [d.name,d.phone,d.car,S.trips.filter(t=>t.driver===d.id).length,o?'في الطريق':'متاح',o?o.to:'']})}),
+ t:l=>({name:'التنقلات',cols:[['السائق',26],['من',20],['إلى',20],['خرج',20,'d'],['وصل',20,'d'],['المدة (ساعة:دقيقة)',22,'h'],['الحالة',15]],rows:l.map(t=>[nameOf(t),t.from,t.to,t.dep,t.arr,t.arr?mins(t.dep,t.arr):'',t.arr?'وصل':'في الطريق'])}),
+ u:l=>({name:'المستخدمين',cols:[['المستخدم',26],['البريد الإلكتروني',30],['الموبايل',18],['الصلاحية',18]],rows:l.map(u=>[u.name,u.mail,u.phone,u.role])})};
+async function saveAs(name,blob){
+ if(window.saveFile)return window.saveFile(name,blob);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3e4);
+}
+async function exportXlsx(k){
+ let name,sheets;
+ if(k==='all'){name='كل البيانات';sheets=[SHEET.d(S.drivers),SHEET.t([...S.trips].sort((a,b)=>b.dep.localeCompare(a.dep))),SHEET.u([{...S.me,role:'مدير'},...S.users])]}
+ else if(k==='l'){sheets=[{...SHEET.t(shown.l),name:'سجل السائق'}];name='سجل '+(shown.l[0]?nameOf(shown.l[0]):'')}
+ else{sheets=[SHEET[k](shown[k])];name=sheets[0].name}
+ const n=sheets.reduce((a,s)=>a+s.rows.length,0);if(!n)return toast('مفيش بيانات تتصدّر');
+ try{await saveAs(`${name.replace(/[\\/:*?"<>|]/g,' ').trim()} ${stamp().slice(0,10)}.xlsx`,xlsx(sheets));toast('اتصدّر ملف Excel فيه '+count(n,'صف واحد','صفين','صفوف','صف'))}
+ catch(e){if(e?.code!=='declined')toast(e?.code==='rate_limited'?'استنى ثواني وجرّب تاني':'التصدير مش متاح هنا. افتح الموقع من متصفح الكمبيوتر')}
+}
+if(window.Native)document.querySelectorAll('.exp').forEach(b=>b.hidden=true);
+
+const A={
+ exp:exportXlsx,
+ newd:()=>driverForm(),editd:driverForm,newt:()=>tripForm(),editt:tripForm,
+ tab:k=>{tab=k;draw()},dtab:k=>{dtab=k;draw()},ltab:k=>{ltab=k;draw()},
+ pick:id=>{sel=id;draw()},log:id=>{sel=id;location.hash='log'},mine:()=>{location.hash='account'},
+ mode:()=>{const m=isDark()?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem(KEY+'-mode',m)}catch{}},
+ demo:()=>{if(S.pw!==PW){S.pw=PW;save();return gate()}$('l-phone').value=S.me.phone;$('l-password').value=PW;fail($('flog'),'');$('flog').querySelector('.go').focus()},
+ peek:(_,b)=>{const i=$('l-password'),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'إخفاء':'إظهار';b.setAttribute('aria-pressed',on)},
+ logout:()=>{menu(false);$('toast').hidden=true;setSigned(false);scrollTo(0,0);$('l-phone').focus()},
+ newu:()=>userForm(),editu:userForm,
+ delu:id=>{const u=S.users.find(x=>x.id===id);ask('حذف المستخدم؟',`${u.name} مش هيقدر يدخل على النظام بعد الحذف.`,'حذف المستخدم',()=>remove('users',id,'اتحذف المستخدم'))},
+ close:(_,b)=>b.closest('dialog').close(),
+ arrive:id=>{const t=S.trips.find(x=>x.id===id);t.arr=stamp();commit();toast(`اتسجّل وصول ${nameOf(t)}`,()=>{t.arr='';commit()})},
+ deld:id=>{const d=driver(id);if(openTrip(id))return toast(`${d.name} في الطريق. سجّل وصوله قبل الحذف`);
+  ask('حذف السائق؟',`${d.name} هيتشال من القائمة، ورحلاته القديمة هتفضل في السجل.`,'حذف السائق',()=>{S.trips.forEach(t=>{if(t.driver===id)t.name=d.name});remove('drivers',id,'اتحذف السائق')})},
+ delt:id=>{const t=S.trips.find(x=>x.id===id);ask('حذف الرحلة؟',`رحلة ${nameOf(t)} من ${t.from} إلى ${t.to}.`,'حذف الرحلة',()=>remove('trips',id,'اتحذفت الرحلة'))},
+ reset:()=>ask('استرجاع البيانات الأصلية؟','كل اللي أضفته أو عدّلته هنا هيتمسح.','استرجاع',()=>{S=build();fillMe();commit();gate();toast('رجعت البيانات الأصلية')})
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)A[b.dataset.act](b.dataset.id,b)});
+$('cdy').onclick=()=>{$('cd').close();yes?.()};
+$('tu').onclick=()=>{undo?.();$('toast').hidden=true};
+$('menu').onclick=()=>{menu(true);document.querySelector('aside a').focus()};$('shade').onclick=()=>menu(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')){menu(false);$('menu').focus()}});
+document.querySelectorAll('aside a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+for(const d of['dd','td']){$(d).addEventListener('input',preview);$(d).addEventListener('change',preview)}
+$('q').oninput=draw;$('fd').onchange=draw;
+for(const k of['from','to'])$('t-'+k).onchange=()=>{toggles();if($('t-'+k).value==='+')$('t-'+k+'2').focus()};$('t-no').onchange=toggles;$('t-yes').onchange=()=>{if(!$('t-arr').value)$('t-arr').value=stamp();toggles()};
+const phoneOk=s=>/^01[0125]\d{8}$/.test(s);
+const digits=s=>s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[\s-]/g,'');
+
+$('fdr').onsubmit=e=>{e.preventDefault();const f=e.target,name=$('d-name').value.trim(),phone=digits($('d-phone').value);
+ if(!name)return fail(f,'اكتب اسم السائق.','d-name');
+ if(!phoneOk(phone))return fail(f,'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.','d-phone');
+ if(S.drivers.some(d=>d.phone===phone&&d.id!==edit))return fail(f,'الرقم ده متسجّل لسائق تاني.','d-phone');
+ const v={name,phone,car:LORRY};edit?Object.assign(driver(edit),v):S.drivers.unshift({id:uid(),...v});
+ $('dd').close();commit();toast(edit?'اتحفظت بيانات السائق':'اتضاف السائق')};
+$('u-role').onchange=()=>$('u-can').textContent=CAN[$('u-role').value];
+$('fus').onsubmit=e=>{e.preventDefault();const f=e.target,name=$('u-name').value.trim(),mail=$('u-mail').value.trim().toLowerCase(),phone=digits($('u-phone').value);
+ if(!name)return fail(f,'اكتب اسم المستخدم.','u-name');
+ if(!/^\S+@\S+\.\S+$/.test(mail))return fail(f,'البريد الإلكتروني مش صحيح.','u-mail');
+ if(S.me.mail.toLowerCase()===mail||S.users.some(u=>u.mail.toLowerCase()===mail&&u.id!==edit))return fail(f,'البريد ده متسجّل لمستخدم تاني.','u-mail');
+ if(!phoneOk(phone))return fail(f,'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.','u-phone');
+ const v={name,mail,phone,role:$('u-role').value},old=S.users.find(u=>u.id===edit);
+ old?Object.assign(old,v):S.users.unshift({id:uid(),...v});$('ud').close();commit();toast(old?'اتحفظت بيانات المستخدم':'اتضاف المستخدم')};
+$('ftr').onsubmit=e=>{e.preventDefault();const f=e.target,id=$('t-driver').value,dep=$('t-dep').value,done=$('t-yes').checked,arr=done?$('t-arr').value:'',now=stamp();
+ if(!id)return fail(f,'اختار السائق.','t-driver');
+ const p=[place('from'),place('to')],at=k=>$('t-'+k).value==='+'?`t-${k}2`:'t-'+k;
+ if(!p[0])return fail(f,'حدّد الرحلة خارجة من فين.',at('from'));
+ if(!p[1])return fail(f,'حدّد الرحلة رايحة على فين.',at('to'));
+ if(p[0]===p[1])return fail(f,'مكان الخروج والوصول نفس المكان. لو الرحلة جوه نفس المحافظة، اختار "مكان تاني" واكتب اسمه.',at('to'));
+ if(!dep)return fail(f,'حدّد وقت الخروج.','t-dep');
+ if(dep>now)return fail(f,'وقت الخروج لسه مجاش.','t-dep');
+ if(done&&!arr)return fail(f,'حدّد وقت الوصول.','t-arr');
+ if(done&&arr<dep)return fail(f,'وقت الوصول لازم يكون بعد وقت الخروج.','t-arr');
+ if(done&&arr>now)return fail(f,'وقت الوصول لسه مجاش.','t-arr');
+ if(!done&&openTrip(id,edit))return fail(f,'السائق ده في رحلة لسه موصلتش. سجّل وصوله الأول.','t-driver');
+ p.forEach(x=>{if(!GOV.includes(x)&&!S.places.includes(x))S.places.push(x)});
+ const old=S.trips.find(t=>t.id===edit),v={driver:id,name:driver(id)?.name||old?.name,from:p[0],to:p[1],dep,arr};
+ old?Object.assign(old,v):S.trips.unshift({id:uid(),...v});
+ $('td').close();commit();toast(old?'اتحفظت الرحلة':'اتسجّلت الرحلة')};
+$('fme').onsubmit=e=>{e.preventDefault();const f=e.target,name=$('me-name').value.trim(),phone=digits($('me-phone').value),mail=$('me-mail').value.trim();
+ if(!name)return fail(f,'اكتب اسمك.','me-name');if(!phoneOk(phone))return fail(f,'رقم الموبايل مش صحيح.','me-phone');
+ if(!/^\S+@\S+\.\S+$/.test(mail))return fail(f,'البريد الإلكتروني مش صحيح.','me-mail');
+ fail(f,'');S.me={name,phone,mail};commit();gate();toast('اتحفظت بياناتك')};
+$('flog').onsubmit=e=>{e.preventDefault();const f=e.target,ph=digits($('l-phone').value),pw=$('l-password').value;
+ if(!ph)return fail(f,'اكتب رقم الموبايل.','l-phone');if(!pw)return fail(f,'اكتب كلمة المرور.','l-password');
+ if(ph!==S.me.phone||pw!==S.pw)return fail(f,'رقم الموبايل أو كلمة المرور غلط.','l-password');
+ fail(f,'');f.reset();if($('l-password').type==='text')A.peek(0,f.querySelector('.pw button'));setSigned(true);route();toast('أهلًا '+S.me.name)};
+$('fpw').onsubmit=e=>{e.preventDefault();const f=e.target;
+ if($('pw-old').value!==S.pw)return fail(f,'كلمة المرور الحالية غلط.','pw-old');if($('pw-new').value.length<8)return fail(f,'الجديدة لازم تكون 8 حروف أو أرقام على الأقل.','pw-new');
+ if($('pw-new').value!==$('pw-two').value)return fail(f,'التأكيد مش مطابق.','pw-two');
+ S.pw=$('pw-new').value;save();gate();fail(f,'');f.reset();toast('اتغيرت كلمة المرور')};
+
+gate();fillMe();route();
+addEventListener('hashchange',route);setInterval(()=>{if(!document.querySelector('dialog[open]')&&!document.activeElement?.closest?.('.box'))draw()},6e4);
+}
+</script>
+</body>
+</html>
