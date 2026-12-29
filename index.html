@@ -4,259 +4,212 @@
 <meta charset="utf-8">
 <title>إدارة السائقين والتنقلات</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&family=Vazirmatn:wght@400;500;600&display=swap">
 <script>try{const m=localStorage.getItem('fleet-proto-1-mode');if(m==='dark'||m==='light')document.documentElement.dataset.mode=m}catch{}</script>
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f4f3ef,#101114);--panel:light-dark(#fff,#1a1c21);--soft:light-dark(#f1f0eb,#25282f);
---ink:light-dark(#17191e,#f3f2ee);--mute:light-dark(#62646c,#a9acb5);--line:light-dark(#e6e4dc,#2d3038);--field:light-dark(#8d8f96,#646975);
---blue:light-dark(#0b57c9,#86b3ff);--yel:#ffc91f;--road:light-dark(#3a3d45,#25272d);
---red:light-dark(#b8261f,#ff9a90);--okbg:light-dark(#e2edff,#1b2f52);--waybg:light-dark(#fff0bd,#43370c);--wayink:light-dark(#614800,#ffdd70);
---sky1:light-dark(#79c3f5,#0f1d3d);--sky2:light-dark(#d9effb,#34467a);--far:light-dark(#b3d3e6,#273864);--mid:light-dark(#8db7d1,#1c2a50);--verge:light-dark(#a8cc8c,#22382f);--wall:light-dark(#f3f5f6,#2c3658);--roof:light-dark(#4d86bb,#1c2647);--door:light-dark(#b9c6d1,#1f2846);--lit:light-dark(#8fbbd8,#ffd66b);--steel:light-dark(#e08a2c,#8a5a2a);--c1:light-dark(#d0603f,#74382b);--c2:light-dark(#3f7fc4,#264a7c);--c3:light-dark(#e9b93d,#86692a);--c4:light-dark(#3d9a8c,#23584f);--leaf:light-dark(#6fa65a,#1b3029);--sun:light-dark(#fff3c4,#f4f0dc);
---sh:0 1px 2px light-dark(#1b1c2010,#0005),0 8px 28px -12px light-dark(#1b1c2024,#0008)}
+--sign:light-dark(#0a4da3,#0b3a78);--sign2:light-dark(#083f87,#082c5c);--yel:#ffc400;
+--bg:light-dark(#ffffff,#1e2226);--panel:light-dark(#ffffff,#1e2226);--soft:light-dark(#eef0f1,#2a2f34);
+--ink:light-dark(#1a1d21,#f2f4f5);--mute:light-dark(#59626a,#aeb7be);--line:light-dark(#d8dcdf,#3a4147);--field:light-dark(#87919a,#6b757d);
+--blue:light-dark(#0a4da3,#8dbbff);--road:light-dark(#33383e,#15181b);--red:light-dark(#b8261f,#ff9d94);
+--okbg:light-dark(#e3edfa,#1d3455);--waybg:light-dark(#fff0b8,#4a3b05);--wayink:light-dark(#5a4300,#ffdc6b);
+--sun:light-dark(#3d78c4,#2a5a9c);--far:light-dark(#1a5bb0,#0f427f);--mid:light-dark(#2e6cbd,#174b8a);--verge:light-dark(#083f87,#082c5c);
+--wall:light-dark(#a9c6e9,#2c5a94);--roof:light-dark(#6f9dd4,#1d487f);--door:light-dark(#7fa9da,#1a4378);--lit:light-dark(#ffffff,#ffc400);--steel:light-dark(#8fb4e0,#3a6ba8);
+--c1:light-dark(#5f92cf,#28568f);--c2:light-dark(#8fb4e0,#346299);--c3:light-dark(#c3d8f1,#4673a8);--c4:light-dark(#4a82c6,#214d85);--leaf:light-dark(#4a82c6,#1d487f);
+--kufi:"Noto Kufi Arabic",Tahoma,sans-serif;--g:clamp(16px,2.500vw,36px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;align-items:start;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:grid;grid-template-columns:256px minmax(0,1fr)}
-h1,h2,.brand{font-family:Alexandria,Tahoma,sans-serif;line-height:1.25;margin:0}
-h1{font-size:36px;font-weight:700}h2{font-size:20px;font-weight:600}p{margin:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Vazirmatn,Tahoma,sans-serif;display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
+h1,h2,.brand{font-family:var(--kufi);margin:0;line-height:1.45}
+h1{font-size:40px;font-weight:800}h2{font-size:19px;font-weight:700}p{margin:0}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:none;padding:0 18px;transition:background .15s,transform .1s}
-button:active{transform:scale(.98)}
+button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:none;padding:0 18px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scene :focus-visible,.top :focus-visible{outline-color:#fff}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
-aside{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);margin:14px;margin-inline-end:0;padding:20px 14px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);overflow:auto}
-.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;padding:0 6px 20px;border-bottom:1px solid var(--line)}
-.brand i{background:var(--yel);border-radius:14px;width:52px;height:46px;display:grid;place-items:center}
-.brand .car{width:42px;display:block}
-aside nav{display:grid;gap:8px}
-aside a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px;border-radius:16px;color:var(--mute);text-decoration:none;font-weight:500;transition:background .15s,color .15s}
-aside a .i{box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--soft);transition:background .15s}
-aside a:hover{color:var(--ink);background:var(--soft)}
-aside a[aria-current]{background:var(--waybg);color:var(--ink);font-weight:600}
-aside a[aria-current] .i{background:var(--yel);color:#17191e}
-aside a b{margin-inline-start:auto;font-weight:600;font-size:14px;padding-inline-end:8px}
-.sidefoot{margin-top:auto;padding:0 8px}
-
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);display:flex;align-items:center;gap:14px;padding:14px clamp(16px,2.500vw,32px)}
-.find{position:relative;flex:1;max-width:460px}
-.find svg{position:absolute;inset-inline-start:14px;top:12px;color:var(--mute);pointer-events:none}
-.find input{padding-inline-start:46px;margin:0;background:var(--panel);border-color:var(--line)}
-.mode{padding:0;width:48px;min-height:48px;flex:none;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:50%}.mode:hover{background:var(--soft)}
-.top .mode{margin-inline-start:auto}#login .mode{position:absolute;top:16px;inset-inline-end:16px;z-index:2}
-.me{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:600;min-height:48px;border-radius:30px;padding:4px;padding-inline-end:18px;background:var(--panel);border:1px solid var(--line)}
-.av{width:44px;height:44px;border-radius:50%;background:var(--h,#0b57c9);color:#fff;display:inline-grid;place-items:center;font-weight:600;font-size:15px;flex:none}
-.me .av{width:38px;height:38px;background:#17191e;color:var(--yel)}
-#menu{display:none;padding:0;width:48px;background:var(--panel);border:1px solid var(--line);flex:none}
-
-section{padding:6px clamp(16px,2.500vw,32px) 48px;max-width:1320px;display:grid;gap:20px}
-.go{background:var(--yel);color:#17191e;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
-.go:hover{background:#f5b800}
-.ghost{border:1px solid var(--field);font-weight:500;min-height:48px}.ghost:hover{background:var(--soft)}
-.exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-color:var(--field)}.exp .i{width:20px;height:20px}
-.side2{display:flex;gap:12px;flex-wrap:wrap}
-.danger{background:#b8261f;color:#fff;font-weight:600;min-height:48px}
-
-.scene{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 72%);isolation:isolate;box-shadow:var(--sh)}
-.scene>.land{position:absolute;inset:0 0 62px;width:100%;height:calc(100% - 62px);z-index:-1}
-.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding:26px 28px 0}
-.say p{font-size:18px;font-weight:500;margin-top:4px}
-.say .go{background:light-dark(#17191e,#ffc91f);color:light-dark(#fff,#17191e)}.say .go:hover{background:light-dark(#31343c,#f5b800)}
-.cars{display:flex;align-items:flex-end;gap:14px;padding:26px 24px 16px;min-height:150px;overflow-x:auto;scrollbar-width:none;position:relative;background:linear-gradient(transparent calc(100% - 62px),var(--road) 0)}
-.cars::after{content:"";position:absolute;inset:auto 0 9px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 68px);background-size:68px 4px}
-.garage .cars::after{display:none}
-.garage .cars{background:linear-gradient(transparent calc(100% - 62px),var(--road) 0)}
-.unit{flex:none;width:166px;margin-inline:auto;text-align:center;position:relative;z-index:1}
-.tag{display:inline-block;background:var(--panel);border-radius:10px;padding:4px 12px;font-weight:600;font-size:14px;margin-bottom:8px;box-shadow:0 3px 10px #0003;max-width:100%}
-.unit .car{width:142px;display:block;margin:auto}
-.garage .unit{border-inline-end:3px solid transparent}
-.garage .unit::before{content:"";position:absolute;bottom:-16px;height:56px;width:4px;background:#fffc;inset-inline-start:-6px;z-index:-1}
-.garage .unit::after{content:"";position:absolute;bottom:-16px;height:56px;width:4px;background:#fffc;inset-inline-end:-6px;z-index:-1}
-.empty{align-self:flex-end;color:#fff;padding-bottom:4px;font-weight:500}
-@media(prefers-reduced-motion:no-preference){
-.road .cars::after{animation:go 1.4s linear infinite}
-.road .car .b{animation:bob .7s ease-in-out infinite alternate}
-@keyframes go{to{background-position-x:68px}}@keyframes bob{to{transform:translateY(-1.2px)}}
-dialog[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(-40px);opacity:0}}}
-
-.card{background:var(--panel);border-radius:20px;box-shadow:var(--sh);border:1px solid var(--line);overflow:hidden}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 18px}
-.tabs{display:flex;background:var(--soft);border-radius:14px;padding:4px}
-.tabs button{padding:0 16px;color:var(--mute);font-weight:500;border-radius:10px;white-space:nowrap}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:600}
-.tabs b{font-weight:600;margin-inline-start:4px}
-.bar select{width:auto;max-width:100%;margin:0;min-height:48px}
-.box{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th{font-weight:500;font-size:14px;color:var(--mute);text-align:start;padding:8px 18px;white-space:nowrap}
-td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:middle}
-tbody tr:not(.day):hover{background:light-dark(#fbfaf6,#1f2127)}
-.day td{background:var(--soft);font-weight:600;font-size:14px;padding-block:7px}
-.who{display:flex;align-items:center;gap:12px;font-weight:600}
 small{font-size:14px;color:var(--mute);font-weight:400}
-.who small,.t small{display:block}
-.t{white-space:nowrap;font-weight:500}.t small{font-size:13px}
 .num{direction:ltr;unicode-bidi:isolate}
-.veh{display:flex;align-items:center;gap:14px}.veh .car{width:84px;flex:none}
-.st{display:inline-flex;align-items:center;gap:7px;border-radius:20px;padding:4px 13px;font-size:14px;font-weight:600;white-space:nowrap}
-.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.way{background:var(--waybg);color:var(--wayink)}.ok{background:var(--okbg);color:var(--blue)}
-.path{display:grid;grid-template-columns:auto minmax(56px,1fr) auto;align-items:center;gap:10px;font-weight:600;min-width:210px;white-space:nowrap}
-#tt td,#tt th{padding-inline:11px}@media(min-width:981px){#dt td,#dt th{padding-inline:9px}#dt td:first-child,#dt th:first-child{padding-inline-start:18px}#dt .who,#dt .veh{white-space:nowrap}#dt .veh{gap:10px}#dt .veh .car{width:74px}#lt td,#lt th{padding-inline:10px}#lt td:first-child,#lt th:first-child{padding-inline-start:20px}#lt .path{min-width:165px}}#tt td:first-child,#tt th:first-child{padding-inline-start:18px}#tt .who{white-space:nowrap}.st+small{display:block;margin-top:3px;padding-inline-start:4px}
-.path i{height:14px;border-radius:7px;background:var(--road);position:relative;display:block}
-.path i::before{content:"";position:absolute;inset:6px 8px;background:repeating-linear-gradient(90deg,#fff9 0 7px,transparent 7px 13px)}
-.path.on i::before{background:repeating-linear-gradient(90deg,var(--yel) 0 7px,transparent 7px 13px)}
-.path i .car{position:absolute;width:42px;bottom:2px;left:50%;transform:translateX(-50%)}
-.path:not(.on) i::after{content:"";position:absolute;left:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:4px solid var(--panel);box-shadow:0 0 0 1.500px var(--blue)}
-.acts{display:flex;gap:2px;justify-content:flex-end}
-.ic{width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}
-.ic:hover{background:var(--soft);color:var(--ink)}.ic.del:hover{color:var(--red)}
-.arr{background:var(--yel);color:#17191e;font-weight:600;font-size:14px;padding:0 14px;white-space:nowrap}.arr:hover{background:#f5b800}
-.none{padding:52px 20px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
-.none b{display:block;color:var(--ink);font-size:18px}
+.mob{display:none!important}
 
-label,legend{font-weight:500;font-size:15px}
-input,select{width:100%;min-height:50px;border:1px solid var(--field);border-radius:12px;background:var(--panel);padding:0 14px;font-size:16px;margin-top:6px}
-select{appearance:none;padding-inline-end:40px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888b94' stroke-width='2.200' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat left 15px center}
-input[type=radio]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--blue)}
-input.ltr{direction:ltr;text-align:right}
-form{display:grid;gap:18px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ends{align-items:start}.ends>div{display:grid;gap:12px}
-fieldset{border:0;padding:0;margin:0}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--field);border-radius:12px;min-height:52px;padding:0 14px;cursor:pointer}
-.pick label:has(:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:var(--okbg)}
-.err{color:var(--red);font-weight:500;font-size:15px}.err:empty{display:none}
-.foot{display:flex;gap:10px;flex-wrap:wrap}
-dialog{border:0;background:var(--panel);color:var(--ink);padding:0}
-dialog::backdrop{background:#0b0c0f8c}
-.sheet{margin:0;margin-inline-start:auto;width:min(480px,100vw);height:100dvh;max-width:none;max-height:none;overflow:auto;border-start-end-radius:24px;border-end-end-radius:24px}
-.sheet form{padding:24px}
-.show{background:linear-gradient(var(--sky1),var(--sky2) 74%,var(--road) 0);padding:22px 24px 12px;display:grid;gap:12px}
-.show .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:98px}
-.show .car{width:190px}
-.show .to{font-weight:600;font-size:18px}
-.sheet .foot .go{flex:1}.sheet .foot{position:sticky;bottom:0;background:var(--panel);padding-block:14px;margin-bottom:-24px}
-.small{border-radius:20px;width:min(440px,calc(100vw - 32px));padding:26px}.small p{margin:8px 0 22px;color:var(--mute)}
-.cover{padding:26px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:190px;align-content:flex-start}
-.cover .av{width:84px;height:84px;font-size:28px;background:#17191e;color:var(--yel);border:4px solid var(--panel)}
-.cover p{font-weight:500}
-.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.sets .card{padding:24px}.sets h2{margin-bottom:18px}
-.wide2{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.wide2 h2{margin:0!important}.wide2 p{color:var(--mute)}
-.flat{min-height:190px}
-.log{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
-#ll{padding:10px;display:grid;gap:4px}
-#ll button{display:flex;align-items:center;gap:12px;text-align:start;padding:8px 10px;min-height:62px;border-radius:14px;font-weight:600}
-#ll button:hover{background:var(--soft)}#ll button[aria-pressed=true]{background:var(--waybg)}
-#ll small{display:block}#ll .none{border:0;padding:24px 8px}
-.prof{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 20px 0}.prof .who{font-size:19px;margin-inline-end:auto}.prof .av{width:56px;height:56px;font-size:18px}
-.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 20px 0;background:var(--soft);border-radius:16px;padding:14px 0}
-.sum div{padding:0 16px}.sum div+div{border-inline-start:1px solid var(--line)}
-.sum dt{font-size:14px;color:var(--mute)}.sum dd{margin:0;font:600 22px/1.4 Alexandria,Tahoma,sans-serif}.sum{margin-block-end:0}
-.role{font-weight:600}.you{background:var(--soft);border-radius:8px;padding:1px 8px;font-size:13px;margin-inline-start:6px;font-weight:500}
-#ud .show{background:var(--waybg);padding-block:22px}
-body:not(.in) aside,body:not(.in) main,body:not(.out) #login{display:none}
-body.out{display:block}
-#login{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 72%);display:grid;grid-template-rows:1fr auto}
-#login .land{position:absolute;inset:auto 0 110px;width:100%;height:min(62%,460px);z-index:-1}
-#login .cars{min-height:0;padding:0 24px 22px;background:linear-gradient(transparent calc(100% - 111px),var(--road) 0);overflow:hidden}
-#login .cars::after{bottom:16px}
-#login .unit{width:250px}#login .unit .car{width:250px}
-.gate{width:min(430px,calc(100% - 32px));margin:32px auto 24px;align-self:center;background:var(--panel);border-radius:24px;padding:26px;box-shadow:0 24px 60px -20px #0007}
-.gate .brand{border:0;padding:0 0 18px}.gate h1{font-size:28px;margin-bottom:16px}
-.demo{background:var(--waybg);border-radius:16px;padding:14px 16px;margin-bottom:20px}
-.demo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 10px}.demo dd{margin:0;font-weight:600}
-.demo button{background:var(--panel);font-weight:600;font-size:15px;padding:0 14px}
-.gate .go{width:100%}
-.pw{position:relative;display:block}.pw input{padding-inline-end:80px}.pw button{position:absolute;inset-inline-end:4px;bottom:3px;padding:0 12px;color:var(--mute);font-size:14px;font-weight:500}
-.sidefoot button{display:flex;align-items:center;gap:10px;width:100%;padding:0 8px;color:var(--mute);font-weight:500}.sidefoot button:hover{background:var(--soft);color:var(--red)}
-#toast{position:fixed;bottom:22px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#17191e;color:#fff;border:1px solid #4a4d57;border-radius:16px;padding:6px 20px;display:flex;align-items:center;gap:12px;min-height:54px;z-index:9;box-shadow:0 12px 32px #0005}
-#toast button{color:var(--yel);font-weight:600}
+/* القائمة */
+aside{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800}
+.brand i{background:var(--yel);border-radius:6px;width:54px;height:44px;display:grid;place-items:center}.brand .car{width:44px;display:block}
+aside nav{display:grid;gap:4px}
+aside a{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500}
+aside a:hover{background:var(--soft)}
+aside a[aria-current]{background:var(--sign);color:#fff;font-weight:600;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 4.500px #fff}
+aside a b{margin-inline-start:auto;font-weight:500}
+.sidefoot{margin-top:auto}.sidefoot button{display:flex;align-items:center;gap:12px;width:100%;padding:0 14px;color:var(--mute);font-weight:500}.sidefoot button:hover{color:var(--red)}
 #shade{display:none}
 
+/* الشريط العلوي */
+.top{position:sticky;top:0;z-index:5;background:var(--sign);color:#fff;display:flex;align-items:center;gap:12px;padding:14px var(--g)}
+.find{position:relative;flex:1;max-width:460px}.find svg{position:absolute;inset-inline-start:14px;top:12px;pointer-events:none}
+.find input{margin:0;padding-inline-start:46px;background:var(--sign2);border-color:transparent;color:#fff}.find input::placeholder{color:#d3e2f5;opacity:1}
+.mode{width:46px;padding:0;display:grid;place-items:center;flex:none;color:#fff}.mode:hover,.me:hover{background:var(--sign2)}
+.top .mode{margin-inline-start:auto}
+#login .mode{position:absolute;top:16px;inset-inline-end:16px;z-index:2}
+.me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;min-height:46px;border-radius:6px;padding-inline:4px 12px}
+#menu{display:none;padding:0;width:46px;flex:none}
+.av{width:42px;height:42px;border-radius:6px;background:var(--soft);color:var(--ink);display:inline-grid;place-items:center;font-weight:600;font-size:15px;flex:none}
+.me .av{width:36px;height:36px;background:var(--yel);color:#1a1d21}
+
+/* لوحة الصفحة */
+.scene{position:relative;isolation:isolate;background:var(--sign);color:#fff;overflow:hidden}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;padding:14px var(--g) 26px}
+.say p{font-size:18px}
+.go{background:var(--yel);color:#1a1d21;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}.go:hover{background:#ffd23f}
+.land{position:absolute;inset:auto 0 62px;width:100%;height:calc(100% - 62px);z-index:-1}
+.cars{display:flex;align-items:flex-end;gap:14px;min-height:130px;padding:24px var(--g) 16px;overflow-x:auto;scrollbar-width:none;position:relative;background:linear-gradient(transparent calc(100% - 62px),var(--road) 0)}
+.unit{flex:none;width:166px;margin-inline:auto;position:relative;z-index:1}.car{display:block}.unit .car{width:146px;margin:auto}
+.garage .unit::before,.garage .unit::after{content:"";position:absolute;bottom:-16px;height:58px;width:4px;background:#fff;inset-inline-start:-6px;z-index:-1}.garage .unit::after{inset-inline:auto -6px}
+.empty{color:#fff;align-self:flex-end;font-weight:500}
+#login .cars::after{content:"";position:absolute;inset:auto 0 16px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 34px,transparent 34px 68px)}
+
+/* لوحة الطريق: حارة لكل رحلة */
+.board{max-height:660px;overflow-y:auto;background:var(--road);color:#fff;border-top:4px solid #fff}
+.board .empty{padding:34px var(--g)}
+.lane{display:grid;grid-template-columns:auto minmax(200px,1fr) auto 148px;align-items:center;gap:0 14px;padding:12px var(--g) 14px;position:relative}
+.lane+.lane::before{content:"";position:absolute;inset:-2px 0 auto;height:4px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px)}
+.plate{background:var(--sign);font:700 17px/1.5 var(--kufi);border-radius:9px;padding:9px 18px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff;text-align:center;min-width:116px}
+.track{position:relative;height:96px}
+.lorry{position:absolute;bottom:4px;inset-inline-start:calc((100% - 116px)*var(--p));width:116px;text-align:center}
+.lorry b{display:block;font-weight:600;font-size:15px;line-height:1.3;white-space:nowrap;margin-bottom:5px}
+.lorry .car{width:116px}
+.lane.first .lorry b{direction:rtl}
+.eta{text-align:center;display:grid;gap:1px;line-height:1.4}.eta b{font-weight:600}.eta small{color:#cfd5da}.eta .late{color:#ffb3ac;font-weight:600}
+.board .arr{margin-top:5px;background:var(--yel);color:#1a1d21;border-color:var(--yel)}
+@media(prefers-reduced-motion:no-preference){.intro .lorry{animation:drive 1.3s cubic-bezier(.2,.7,.2,1)}@keyframes drive{from{inset-inline-start:0}}
+dialog[open]{animation:in .2s ease-out}@keyframes in{from{transform:translateX(-32px);opacity:0}}}
+
+/* الجداول */
+.list{padding:20px var(--g) 48px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.side2{display:flex;gap:12px;flex-wrap:wrap}.bar select{width:auto;margin:0}
+.tabs{display:flex;gap:22px}
+.tabs button{padding:0 2px;border-radius:0;color:var(--mute);font-weight:500;white-space:nowrap;box-shadow:inset 0 -1px var(--line)}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -4px var(--yel)}
+.tabs b{font-weight:500;margin-inline-start:3px}
+.box{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;font-size:14px;color:var(--mute);text-align:start;padding:8px 11px;white-space:nowrap}
+td{padding:12px 11px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{padding-inline-start:0}th:last-child,td:last-child{padding-inline-end:0}
+.day td{font:700 17px/1.5 var(--kufi);padding:22px 0 8px;border-top:0}.day+tr td{border-top:2px solid var(--ink)}
+.who{display:flex;align-items:center;gap:12px;font-weight:600;white-space:nowrap}
+.who small,.t small{display:block}.t{white-space:nowrap}.t small{font-size:13px}
+.veh{display:flex;align-items:center;gap:10px;white-space:nowrap}.veh .car{width:74px;flex:none}
+.st{display:inline-block;font-weight:600;white-space:nowrap;border-radius:4px;font-size:15px}
+.way{background:var(--waybg);color:var(--wayink);padding:2px 10px}.ok{color:var(--blue)}
+.st+small{display:block}
+.path{display:grid;grid-template-columns:auto minmax(28px,90px) auto;justify-content:start;align-items:center;gap:10px;font-weight:600;white-space:nowrap}
+.path i{height:2px;background:var(--blue);position:relative}.path i::after{content:"";position:absolute;left:-1px;top:-4px;width:10px;height:10px;box-sizing:border-box;border:2px solid var(--blue);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.path.on i{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 11px)}.path.on i::after{border-color:var(--ink)}
+.acts{display:flex;justify-content:flex-end}
+.ic{width:44px;padding:0;display:grid;place-items:center;color:var(--mute)}.ic:hover{background:var(--soft);color:var(--ink)}.ic.del:hover{color:var(--red)}
+.arr{border:1.500px solid var(--ink);font-weight:600;font-size:15px;padding:0 12px;white-space:nowrap}.arr:hover{background:var(--yel);color:#1a1d21}
+.none{padding:48px 0;color:var(--mute);border-top:2px solid var(--ink)}.none b{display:block;color:var(--ink);font-size:18px}
+.role{font-weight:500}.you{background:var(--yel);color:#1a1d21;border-radius:4px;padding:0 8px;font-size:13px;margin-inline-start:8px}
+
+/* سجل السائق */
+.log{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start}
+#ll{padding:20px 0;padding-inline-start:var(--g);display:grid}
+#ll button{display:flex;align-items:center;gap:12px;text-align:start;padding:8px 10px;min-height:62px;font-weight:600;border-radius:0}
+#ll button:hover{background:var(--soft)}#ll button[aria-pressed=true]{background:var(--soft);box-shadow:inset -5px 0 var(--yel)}#ll small{display:block}#ll .none{border:0}
+#lp{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto 1fr;gap:8px 28px;margin-bottom:22px}
+.prof .who{font:700 22px/1.5 var(--kufi);white-space:normal}.prof .av{display:none}.prof small{font:400 15px/1.5 Vazirmatn,Tahoma,sans-serif}
+.sum{margin:0;align-self:start}.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:7px 0}.sum dt{color:var(--mute)}.sum dd{margin:0;font-weight:600;font-size:18px}
+.disc{grid-column:2;grid-row:1/3;margin:0;text-align:center}.disc svg{width:100%;display:block}.disc figcaption{font-size:14px;color:var(--mute);line-height:1.45;margin-top:6px}
+.disc text{font:500 12.500px Vazirmatn,Tahoma,sans-serif;fill:var(--ink)}
+
+/* النماذج */
+label,legend{font-weight:500;font-size:15px}
+input,select{width:100%;min-height:48px;border:1px solid var(--field);border-radius:6px;background:var(--panel);padding:0 14px;font-size:16px;margin-top:5px}
+select{appearance:none;padding-inline-end:38px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23808a92' stroke-width='2.200' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") no-repeat left 14px center}
+input[type=radio]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--blue)}input.ltr{direction:ltr;text-align:right}
+form{display:grid;gap:17px}fieldset{border:0;padding:0;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ends{align-items:start}.ends>div{display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--field);border-radius:6px;min-height:50px;padding:0 14px;cursor:pointer}
+.pick label:has(:checked){border-color:var(--blue);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--blue)}
+.err{color:var(--red);font-weight:500;font-size:15px}.err:empty{display:none}
+.foot{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{border:1px solid var(--field);font-weight:500;min-height:48px}.ghost:hover{background:var(--soft)}
+.exp{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.danger{background:#b8261f;color:#fff;font-weight:600;min-height:48px}
+dialog{border:0;background:var(--panel);color:var(--ink);padding:0}dialog::backdrop{background:#0d1114a6}
+.sheet{margin:0;margin-inline-start:auto;width:min(480px,100vw);height:100vh;height:100dvh;max-width:none;max-height:none;overflow:auto}
+.sheet form{padding:24px}.sheet .foot{position:sticky;bottom:0;background:var(--panel);padding-block:14px;margin-bottom:-24px}.sheet .foot .go{flex:1}
+.show{background:linear-gradient(var(--sign) calc(100% - 44px),var(--road) 0);color:#fff;padding:20px 24px 10px}
+.show .row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:104px}.show .car{width:178px;flex:none}
+.show .to{font:700 18px/1.5 var(--kufi);border-radius:9px;border:2px solid #fff;padding:6px 14px;margin-bottom:50px!important}
+#ud .show{background:var(--sign);padding-bottom:20px}
+.small{border-radius:10px;width:min(440px,calc(100vw - 32px));padding:26px}.small p{margin:8px 0 22px;color:var(--mute)}
+.sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);padding:28px var(--g) 48px;max-width:1080px;align-items:start}
+.sets h2{margin-bottom:14px}.wide2{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}.wide2 h2{margin:0}.wide2 p{color:var(--mute);max-width:60ch}
+#toast{position:fixed;bottom:22px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1a1d21;color:#fff;border:1px solid #59626a;border-radius:8px;padding:5px 20px;display:flex;align-items:center;gap:12px;min-height:52px;z-index:9}#toast button{color:var(--yel);font-weight:600}
+
+/* الدخول */
+body:not(.in) aside,body:not(.in) main,body:not(.out) #login{display:none}body.out{display:block}
+#login{min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;background:var(--sign);display:grid;grid-template-rows:1fr auto}
+#login .land{inset:auto 0 110px;height:min(62%,460px)}
+#login .cars{min-height:0;padding:0 24px 22px;background:linear-gradient(transparent calc(100% - 111px),var(--road) 0);overflow:hidden}
+#login .unit,#login .unit .car{width:250px}
+.gate{width:min(420px,calc(100% - 32px));margin:32px auto 24px;align-self:center;background:var(--panel);border-radius:10px;padding:26px}
+.gate h1{font-size:27px;margin:14px 0 12px}
+.demo{background:var(--waybg);color:var(--wayink);border-radius:6px;padding:14px 16px;margin-bottom:18px}.demo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 10px}.demo dd{margin:0;font-weight:600}
+.demo button{border:1.500px solid currentColor;font-weight:600;font-size:15px;padding:0 14px}
+.gate .go{width:100%}.pw{position:relative;display:block}.pw input{padding-inline-end:80px}.pw button{position:absolute;inset-inline-end:4px;bottom:2px;padding:0 12px;color:var(--mute);font-size:14px}
+
+/* الخط قاعدته عالية، فالكلام محتاج ينزل سنة */
+.go,.ghost,.danger,.arr,.demo button,.tabs button,input,select,.st,.you,.av{padding-top:.28em}
 @media(max-width:1200px){
-body{grid-template-columns:minmax(0,1fr)}
-#menu{display:grid;place-items:center}
-aside{position:fixed;inset-block:0;inset-inline-start:0;top:0;width:280px;margin:10px;height:auto;z-index:20;visibility:hidden;transform:translateX(110%);transition:transform .2s,visibility .2s}
-.open aside{transform:none;visibility:visible}
-.open #shade{display:block;position:fixed;inset:0;background:#0b0c0f8c;z-index:15}
+body{grid-template-columns:minmax(0,1fr)}#menu{display:grid;place-items:center}
+aside{position:fixed;inset-block:0;inset-inline-start:0;width:264px;z-index:20;visibility:hidden;transform:translateX(100%);transition:transform .2s,visibility .2s}
+.open aside{transform:none;visibility:visible}.open #shade{display:block;position:fixed;inset:0;background:#0d1114a6;z-index:15}
 }
 @media(max-width:980px){
-thead{display:none}
-tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start}
-tr.day{display:block;padding:0}tr.day td{padding:7px 18px;display:block}#tt td:not([colspan]){padding-inline:0}
-td{border:0;padding:0}
-td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px;display:block;margin-bottom:2px}
-td.wide{grid-column:1/-1}.path{min-width:0}
-td.end{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px}
+.log{grid-template-columns:minmax(0,1fr)}
+#ll{display:flex;overflow-x:auto;scrollbar-width:none;padding:14px var(--g) 0;gap:6px}#ll button{flex:none}#ll button[aria-pressed=true]{box-shadow:inset 0 -4px var(--yel)}
+.lane{grid-template-columns:auto minmax(150px,1fr) auto 136px}
 }
-@media(max-width:980px){.log{grid-template-columns:minmax(0,1fr)}#ll{display:flex;overflow-x:auto}#ll button{flex:none}}
-@media(max-width:600px){.sum{grid-template-columns:1fr 1fr;gap:14px 0}.sum div:nth-child(3){border:0}}
-@media(max-width:760px){.sets{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.gate{margin-top:76px}.me{padding:4px}.me span:last-child{display:none}h1{font-size:30px}.say{padding:20px 20px 0}.say .go{width:100%}.tabs{width:100%}.tabs button{flex:1;padding:0 4px}.bar select{width:100%}.cars{padding-inline:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.mob{display:none!important}
-/* الموبايل: شكل تطبيق */
+/* الموبايل */
 @media(max-width:760px){
-.mob{display:revert!important}small.mob{display:block!important}.desk{display:none!important}
-#menu,#shade{display:none!important}
-main{padding-bottom:104px}
-.top{position:static;flex-wrap:wrap;gap:12px 10px;padding:12px 16px}
-.top .brand{display:flex!important;border:0;padding:0;font-size:20px;gap:10px}.top .brand i{width:46px;height:42px}.top .brand .car{width:37px}
-.top .find{order:9;flex:1 0 100%;max-width:none}
-.me{padding:4px}.me span:last-child{display:none}
-section{padding:0 16px 20px;gap:14px}
-aside{position:fixed;inset:auto 0 0;top:auto;width:auto;height:auto;margin:0;padding:7px 6px 9px;border-radius:22px 22px 0 0;border-width:1px 0 0;visibility:visible;transform:none;transition:none;z-index:8;overflow:visible;box-shadow:0 -8px 28px -14px #0006}
-aside .brand,aside .sidefoot,aside a b{display:none}
-.typing aside,.typing .say .go{display:none}
-aside nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
-aside a{flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:0;font-size:12.5px;line-height:1.3;white-space:nowrap}
-aside a .i{width:54px;height:32px;padding:5px;border-radius:16px;background:none}
-aside a[aria-current],aside a:hover{background:none}
-aside a[aria-current]{color:var(--ink)}
-h1{font-size:27px}.say{padding:18px 20px 0}.say p{font-size:16px}
-.cars{min-height:124px;padding-top:14px}.flat{min-height:150px}
-.say .go{position:fixed;width:auto;bottom:92px;inset-inline-end:16px;z-index:7;width:58px;height:58px;border-radius:50%;padding:0;gap:0;font-size:0;background:var(--ink);color:var(--panel);box-shadow:0 10px 24px -6px #0009}.say .go svg{width:26px;height:26px}
-.land{left:-90px!important;width:calc(100% + 90px)!important}.cover .land{left:-200px!important;width:calc(100% + 200px)!important}#login .land{left:0!important;width:100%!important}
-.list,#ll{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
-.bar{padding:0 0 12px}.tabs{width:100%;background:var(--panel);border:1px solid var(--line)}.tabs button{flex:1;padding:0 6px;font-size:15px}.bar select{width:auto;flex:1}.side2{width:100%;flex-wrap:nowrap}.bar>.exp{width:100%}.bar h2+.exp{width:auto}
-.box{overflow:visible}
-table,tbody{display:block}
-tbody{display:grid;gap:10px}
-tr:not(.day){background:var(--panel);border:1px solid var(--line)!important;border-radius:18px;padding:14px 14px 12px;gap:12px 10px;box-shadow:var(--sh);align-items:center}
-tbody tr:not(.day):hover{background:var(--panel)}
-tr.day{border:0}tr.day td{background:none;padding:6px 4px 0;font-size:15px}
-.none{background:var(--panel);border:1px solid var(--line);border-radius:18px}
-td.end{border:0;padding:0;grid-column:auto}.who small{font-size:14px}
-#dt tr,#ut tr{grid-template-columns:minmax(0,1fr) auto}
-#dt td::before,#ut td::before{content:none!important}
-#dt td:nth-child(1){grid-area:1/1}#dt td:nth-child(4){grid-area:1/2;align-self:start}#dt td:nth-child(2){grid-area:2/1}#dt td:nth-child(3){display:none}#dt td:nth-child(5){grid-area:2/2}
-#dt .veh .car{width:66px}#dt .veh{gap:10px;font-size:15px}
-#ut td:nth-child(1){grid-area:1/1}#ut td:nth-child(4){grid-area:1/2;align-self:start}#ut td:nth-child(2){grid-area:2/1}#ut td:nth-child(3){grid-area:2/2}
-#ut .role{background:var(--soft);border-radius:20px;padding:4px 12px;font-size:14px}
-#tt tr:not(.day){grid-template-columns:auto minmax(0,1fr) auto;column-gap:22px}
-#tt td:nth-child(1):not([colspan]){grid-area:1/1/2/3}#tt td:nth-child(5){grid-area:1/3;text-align:center}#tt td:nth-child(5)::before{content:none}
-#tt td:nth-child(2){grid-area:2/1/3/4}#tt td:nth-child(3){grid-area:3/1}#tt td:nth-child(4){grid-area:3/2}#tt td:nth-child(6){grid-area:3/3}
-#tt td.go4{grid-area:4/1/5/4}#tt td.go4::before{content:none}.go4 .arr{width:100%;min-height:48px;font-size:16px}
-#tt .st+small{padding:0}
-#lt tr{grid-template-columns:repeat(3,auto)}#lt td.wide{grid-column:1/-1}
-#ll{overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;gap:8px;scrollbar-width:none}
-#ll button{background:var(--panel);border:1px solid var(--line)}#ll button[aria-pressed=true]{background:var(--waybg);border-color:var(--yel)}
-.prof{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px}
-.sum{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 20px 20px}.sum dd{font-size:20px}
-.cover{padding:18px 20px;min-height:0;padding-bottom:34px;flex-wrap:nowrap;gap:14px}.cover .av{width:64px;height:64px;font-size:22px}.cover h1{font-size:24px}
-.sets{gap:14px}.sets .card{padding:18px}.sets .go,.sets .ghost,.sets .danger{width:100%}
-.sheet{width:100vw;height:fit-content;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
-.show{padding:22px 20px 10px;position:relative}.show::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--ink);opacity:.35}
-.show .row{min-height:76px}.show .car{width:140px}
-.sheet form{padding:18px 20px;gap:14px}.sheet .foot{margin-bottom:-18px}
-#toast{bottom:158px}
+.mob{display:revert!important}small.mob{display:block!important}.desk,#menu,#shade{display:none!important}
+main{padding-bottom:92px}h1{font-size:31px}
+.top{position:static;flex-wrap:wrap;padding-bottom:6px}.top .brand{display:flex!important}.top .find{order:9;flex:1 0 100%;max-width:none}.me span:last-child{display:none}.me{padding:0}
+aside{inset:auto 0 0;width:auto;height:auto;padding:6px 4px 8px;border:0;border-top:1px solid var(--line);visibility:visible;transform:none;transition:none;z-index:8;overflow:visible}
+aside .brand,aside .sidefoot,aside a b,.typing aside,.typing .say .go{display:none}
+aside nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+aside a{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:0;font-size:12.500px;line-height:1.35;white-space:nowrap}
+.say{padding-bottom:20px}
+.say .go{position:fixed;bottom:86px;inset-inline-end:16px;z-index:7;width:58px;height:58px;padding:0;gap:0;font-size:0;border-radius:12px;box-shadow:0 0 0 2px #1a1d21,0 8px 18px #0006}.say .go svg{width:28px;height:28px}
+.lane{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding-block:14px 16px}.plate{min-width:0;font-size:16px;padding:7px 15px}
+.lane .plate:nth-of-type(1){grid-area:1/1}.lane .plate:nth-of-type(2){grid-area:1/3}.track{grid-area:2/1/3/4;height:88px}
+.eta{grid-area:3/1/4/4;grid-template-columns:1fr auto;text-align:start;align-items:center}.board .arr{grid-area:1/2/3/3;margin:0;min-height:46px}
+.list{padding-block:14px 24px}.tabs{gap:0;width:100%}.tabs button{flex:1;font-size:15px}
+.side2{width:100%;flex-wrap:nowrap}.bar select{flex:1}.bar>.exp{width:100%}.bar h2+.exp{width:auto}
+.box{overflow:visible}table,tbody{display:block}thead{display:none}
+tr{display:grid;gap:8px 12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}td,.day+tr td{border:0;padding:0}
+tr.day{display:block;padding:18px 0 6px;border:0}tr.day td{display:block;padding:0}.day+tr,tbody tr:first-child:not(.day){border-top:2px solid var(--ink)}
+td[data-l]::before{content:attr(data-l);color:var(--mute);font-size:13px;display:block}
+#dt tr,#ut tr{grid-template-columns:minmax(0,1fr) auto}#dt td::before,#ut td::before{content:none}
+#dt td:nth-child(1),#ut td:nth-child(1){grid-area:1/1}#dt td:nth-child(4),#ut td:nth-child(4){grid-area:1/2;justify-self:end}#dt td:nth-child(2),#ut td:nth-child(2){grid-area:2/1}#dt td:nth-child(3){display:none}#dt td:nth-child(5),#ut td:nth-child(3){grid-area:2/2;justify-self:end}
+.who{white-space:normal}
+#tt tr:not(.day){grid-template-columns:auto minmax(0,1fr) auto;column-gap:26px}
+#tt td:nth-child(1):not([colspan]){grid-area:1/1/2/3}#tt td:nth-child(5){grid-area:1/3;text-align:end}#tt td:nth-child(5)::before{content:none}#tt td:nth-child(2){grid-area:2/1/3/4}#tt td:nth-child(3){grid-area:3/1}#tt td:nth-child(4){grid-area:3/2}#tt td:nth-child(6){grid-area:3/3}
+#tt .go4::before{content:none}#tt .go4 .arr{padding:0 10px}
+#lt tr{grid-template-columns:repeat(3,minmax(0,auto))}#lt td.wide{grid-column:1/-1}
+#lp{grid-template-columns:minmax(0,1fr)}.disc{grid-area:auto;width:min(270px,100%);margin:8px auto 0}
+.sets{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:20px}.sets .go,.sets .ghost,.sets>.danger{width:100%}
+.sheet{width:100vw;height:fit-content;max-height:92vh;max-height:92dvh;margin:auto 0 0;border-radius:14px 14px 0 0}.sheet form{padding:18px 20px;gap:14px}.sheet .foot{margin-bottom:-18px}
+.show{padding:16px 20px 8px}.show .row{min-height:78px}.show .car{width:138px}
+.gate{margin-top:76px}#toast{bottom:154px}
 @keyframes in{from{transform:translateY(60px);opacity:0}}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -302,28 +255,27 @@ td.end{border:0;padding:0;grid-column:auto}.who small{font-size:14px}
   </section>
 
   <section id="v-trips" hidden>
-    <div class="scene road"><svg class="land"></svg>
+    <div class="scene">
       <div class="say"><div><h1>التنقلات</h1><p id="ts"></p></div><button class="go" data-act="newt"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>تسجيل رحلة</button></div>
-      <div class="cars" id="tc"></div></div>
+      <div class="board" id="tc"></div></div>
     <div class="card list"><div class="bar"><div class="tabs" id="tabs"></div><div class="side2"><select id="fd" aria-label="تصفية حسب السائق"></select><button class="ghost exp" data-act="exp" data-id="t"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div></div><div class="box" id="tt"></div></div>
   </section>
 
   <section id="v-log" hidden>
-    <div class="scene road"><svg class="land"></svg>
-      <div class="say"><div><h1>سجل السائقين</h1><p>رحلات كل سائق ووقته على الطريق</p></div></div>
-      <div class="cars" id="lc"></div></div>
+    <div class="scene">
+      <div class="say"><div><h1>سجل السائقين</h1><p>رحلات كل سائق ووقته على الطريق</p></div></div></div>
     <div class="log"><div class="card" id="ll" role="group" aria-label="اختيار السائق"></div>
       <div class="card list"><div id="lp"></div><div class="bar"><div class="tabs" id="ltabs"></div><button class="ghost exp" data-act="exp" data-id="l"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div><div class="box" id="lt"></div></div></div>
   </section>
 
   <section id="v-users" hidden>
-    <div class="scene flat"><svg class="land" style="inset:0;height:100%"></svg>
+    <div class="scene">
       <div class="say"><div><h1>المستخدمين</h1><p id="us"></p></div><button class="go" data-act="newu"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>إضافة مستخدم</button></div></div>
     <div class="card list"><div class="bar"><h2>كل المستخدمين</h2><button class="ghost exp" data-act="exp" data-id="u"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>تصدير Excel</button></div><div class="box" id="ut"></div></div>
   </section>
 
   <section id="v-account" hidden>
-    <div class="scene cover"><svg class="land" style="inset:0;height:100%"></svg><span class="av" id="cav"></span><div><h1>إعدادات الحساب</h1><p id="cname"></p></div></div>
+    <div class="scene"><div class="say"><div><h1>إعدادات الحساب</h1><p id="cname"></p></div><span class="av" id="cav" hidden></span></div></div>
     <div class="sets">
       <div class="card"><h2>بياناتي</h2><form id="fme" novalidate>
         <label>الاسم<input id="me-name" autocomplete="name"></label>
@@ -413,7 +365,7 @@ const setSigned=v=>{signed=v;try{v?localStorage.setItem(SKEY,'1'):localStorage.r
 // داخل تطبيق الموبايل: لون شريط الحالة والشريط السفلي، وزرار الرجوع
 function bars(){
  if(!window.Native)return;const c=getComputedStyle(document.documentElement),v=n=>{const x=c.getPropertyValue(n).trim();return x.length===4?'#'+[...x.slice(1)].map(k=>k+k).join(''):x};
- Native.bars(signed?v('--bg'):v('--sky1'),signed?v('--panel'):v('--road'),isDark(),!signed||isDark());
+ Native.bars(v('--sign'),signed?v('--panel'):v('--road'),true,!signed||isDark());
 }
 window.appBack=()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}if(signed&&view!=='drivers'){location.hash='drivers';return true}return false};
 const typing=e=>document.body.classList.toggle('typing',e.type==='focusin'&&matchMedia('(pointer:coarse)').matches&&/^(INPUT)$/.test(e.target.tagName)&&e.target.type!=='radio');
@@ -446,7 +398,7 @@ const car=()=>{const c='#2f7de0',box='<rect x="38" y="3" width="78" height="39" 
 // ساحة شحن: مخازن وحاويات وونش
 const box=(x,y,c)=>`<rect x="${x}" y="${y}" width="60" height="22" fill="var(--c${c})"/><path d="M${[10,20,30,40,50].map(i=>`${x+i} ${y+3}v16`).join('M')}" stroke="#0002" stroke-width="2"/>`;
 const store=(x,w,y,n)=>{const g=w/n;return `<rect x="${x}" y="${y}" width="${w}" height="${214-y}" fill="var(--wall)"/><path d="M${x-6} ${y}h${w+12}v-9l-8-7H${x+2}l-8 7z" fill="var(--roof)"/>`+Array.from({length:n},(_,i)=>{const a=x+i*g+g*.18,b=g*.64;return `<rect x="${a}" y="${y+10}" width="${b}" height="7" fill="var(--lit)"/><rect x="${a}" y="${y+26}" width="${b}" height="${188-y}" fill="var(--door)"/><path d="M${a} ${y+34}h${b}M${a} ${y+42}h${b}M${a} ${y+50}h${b}" stroke="#0000001f" stroke-width="1.500"/>`}).join('')};
-const tree=(x,k)=>`<path d="M${x-1.5} 190h3v24h-3z" fill="#6b523c"/><ellipse cx="${x}" cy="${190-k/3}" rx="${k*.7}" ry="${k}" fill="var(--leaf)"/>`;
+const tree=(x,k)=>`<path d="M${x-1.5} 190h3v24h-3z" fill="var(--mid)"/><ellipse cx="${x}" cy="${190-k/3}" rx="${k*.7}" ry="${k}" fill="var(--leaf)"/>`;
 const lamp=x=>`<path d="M${x} 214V122q0-8 8-8h14" stroke="var(--mid)" stroke-width="3" fill="none"/><path d="M${x+14} 112h16v5h-16z" fill="var(--lit)"/>`;
 const LAND='<circle cx="318" cy="58" r="30" fill="var(--sun)"/><path d="M0 158q150-46 300-20t320-18 300 16 280-24v110H0z" fill="var(--far)"/><path d="M0 188q220-34 460-14t420-8 320 2v54H0z" fill="var(--mid)" opacity=".55"/>'
  +store(40,220,152,5)+store(850,310,152,7)+tree(292,17)+tree(318,12)+tree(826,15)+tree(1180,18)+lamp(345)+lamp(790)
@@ -455,15 +407,29 @@ const LAND='<circle cx="318" cy="58" r="30" fill="var(--sun)"/><path d="M0 158q1
  +'<path d="M0 212h1200v40H0z" fill="var(--verge)"/><path d="M0 226h1200v26H0z" fill="#0000000f"/>';
 document.querySelectorAll('.land').forEach(s=>{s.setAttribute('viewBox','0 0 1200 240');s.setAttribute('preserveAspectRatio','xMidYMax slice');s.setAttribute('aria-hidden','true');s.innerHTML=LAND});
 $('logo').innerHTML=$('logo2').innerHTML=$('logo3').innerHTML=car();$('lorry').innerHTML=`<div class="unit">${car()}</div>`;
-const HUE=['#0b57c9','#a63d2f','#166e67','#7a4a12','#6a3f96','#34508a'];
-const av=n=>`<span class="av" style="--h:${HUE[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%HUE.length]}">${esc(ini(n))}</span>`;
+const av=n=>`<span class="av">${esc(ini(n))}</span>`;
 const acts=(k,id,n)=>`<button class="ic" data-act="edit${k}" data-id="${esc(id)}" aria-label="تعديل ${esc(n)}" title="تعديل">${PEN}</button><button class="ic del" data-act="del${k}" data-id="${esc(id)}" aria-label="حذف ${esc(n)}" title="حذف">${BIN}</button>`;
 const table=(h,rows,a,b)=>rows.length?`<table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<div class="none"><b>${a}</b>${b}</div>`;
 const tabsOf=(act,cur,list)=>list.map(([k,l,n])=>`<button data-act="${act}" data-id="${k}" aria-pressed="${cur===k}">${l} <b>${n}</b></button>`).join('');
 const put=(id,h)=>{if($(id)._h!==h)$(id).innerHTML=$(id)._h=h};
 const count=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?n+' '+few:n+' '+many;
 const dayName=s=>{const d=new Date(s),y=new Date();y.setDate(y.getDate()-1);return d.toDateString()===new Date().toDateString()?'النهارده':d.toDateString()===y.toDateString()?'إمبارح':day.format(d)};
-const shown={};
+const shown={};let intro=true;
+// متوسط وقت الرحلات اللي وصلت على نفس الطريق، ومنه بيتحدد مكان اللوري
+const usual=t=>{const l=S.trips.filter(x=>x.arr&&x.from===t.from&&x.to===t.to);return l.length?Math.round(l.reduce((a,x)=>a+mins(x.dep,x.arr),0)/l.length):0};
+function lane(t){
+ const m=mins(t.dep,stamp()),u=usual(t),p=u?Math.min(.96,m/u):.5;
+ return `<div class="lane ${intro?'intro':''}"><span class="plate">${esc(t.from)}</span><div class="track"><div class="lorry" style="--p:${p.toFixed(3)}"><b>${esc(nameOf(t))}</b>${car()}</div></div><span class="plate">${esc(t.to)}</span>
+ <div class="eta"><b>بقاله ${dur(m)}</b><small ${u&&m>u?'class="late"':''}>${!u?'أول رحلة على الطريق ده':m>u?`متأخر ${dur(m-u)}`:`المعتاد ${dur(u)}`}</small><button class="arr" data-act="arrive" data-id="${esc(t.id)}">وصل دلوقتي</button></div></div>`;
+}
+// قرص التاكوجراف: 24 ساعة، وكل حلقة يوم
+function disc(l){
+ const days=[...new Set(l.map(t=>t.dep.slice(0,10)))].slice(0,6),C=140,pt=(m,r)=>{const a=m/1440*2*Math.PI;return `${(C+r*Math.sin(a)).toFixed(1)} ${(C-r*Math.cos(a)).toFixed(1)}`};
+ const tick=Array.from({length:24},(_,h)=>`M${pt(h*60,108)}L${pt(h*60,h%6?103:98)}`).join('');
+ const arcs=days.map((d,i)=>{const r=90-i*12;return `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="8"/>`+l.filter(t=>t.dep.slice(0,10)===d).map(t=>{const a=+t.dep.slice(11,13)*60+ +t.dep.slice(14,16),n=Math.min(1435,Math.max(6,mins(t.dep,t.arr||stamp())));
+  return `<path d="M${pt(a,r)}A${r} ${r} 0 ${n>720?1:0} 1 ${pt(a+n,r)}" fill="none" stroke="var(${t.arr?'--blue':'--yel'})" stroke-width="8"><title>${esc(t.from)} إلى ${esc(t.to)}، ${dayName(t.dep)}</title></path>`}).join('')}).join('');
+ return `<figure class="disc"><svg viewBox="0 0 280 280" role="img" aria-label="ساعات السواقة على مدار اليوم"><circle cx="${C}" cy="${C}" r="109" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="${tick}" stroke="var(--ink)" stroke-width="1.500"/>${arcs}<circle cx="${C}" cy="${C}" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/><g text-anchor="middle"><text x="140" y="22">12 ص</text><text x="140" y="269">12 م</text><text x="265" y="144">6 ص</text><text x="15" y="144">6 م</text></g></svg><figcaption>ساعات السواقة في اليوم. كل حلقة يوم، والأحدث بره.</figcaption></figure>`;
+}
 let dtab='all',ltab='all',sel=null;
 const CAN={'مدير':'كل الصفحات، وإدارة المستخدمين.','مشرف حركة':'السائقين والتنقلات والسجل، إضافة وتعديل.','مشاهدة فقط':'بيشوف البيانات من غير تعديل.'};
 const HIST='<svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7v5l3 2"/></svg>';
@@ -486,14 +452,13 @@ function drawLog(){
  const n=id=>S.trips.filter(t=>t.driver===id).length;
  $('ll').innerHTML=list.map(p=>`<button data-act="pick" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}">${av(p.name)}<span>${esc(p.name)}<small>${p.gone?'محذوف، ':''}${n(p.id)?count(n(p.id),'رحلة واحدة','رحلتين','رحلات','رحلة'):'مفيش رحلات'}</small></span></button>`).join('')||'<div class="none">مفيش سائق بالبحث ده</div>';
  const p=list.find(x=>x.id===sel);
- put('lc',p&&!p.gone?`<div class="unit">${car()}</div>`:'');
  const mine=S.trips.filter(t=>t.driver===sel&&p).sort((a,b)=>b.dep.localeCompare(a.dep)),since=d=>ago(d*1440);
  const by={all:mine,w:mine.filter(t=>t.dep>=since(7)),m:mine.filter(t=>t.dep>=since(30))},rows=shown.l=by[ltab],done=rows.filter(t=>t.arr),sum=done.reduce((a,t)=>a+mins(t.dep,t.arr),0);
  $('ltabs').innerHTML=tabsOf('ltab',ltab,[['all','كل الفترات',by.all.length],['w','آخر 7 أيام',by.w.length],['m','آخر 30 يوم',by.m.length]]);
  $('lp').innerHTML=p?`<div class="prof"><span class="who">${av(p.name)}<span>${esc(p.name)}<small>${p.gone?'سائق محذوف':`<span class="num">${esc(p.phone)}</span>، ${esc(p.car)}`}</small></span></span></div>
-  <dl class="sum">${[['الرحلات',rows.length],['وصلت',done.length],['وقت الطريق',done.length?dur(sum):'—'],['متوسط الرحلة',done.length?dur(Math.round(sum/done.length)):'—']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'';
+  <dl class="sum">${[['الرحلات',rows.length],['وصلت',done.length],['وقت الطريق',done.length?dur(sum):'—'],['متوسط الرحلة',done.length?dur(Math.round(sum/done.length)):'—']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${disc(rows)}`:'';
  $('lt').innerHTML=table(['المسار','خرج','وصل','المدة'],rows.map(t=>{const d=dayName(t.dep),an=t.arr&&dayName(t.arr);return `<tr>
-  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i>${t.arr?'':car()}</i><span>${esc(t.to)}</span></div></td>
+  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i></i><span>${esc(t.to)}</span></div></td>
   <td data-l="خرج"><span class="t">${hour.format(new Date(t.dep))}<small>${d}</small></span></td>
   <td data-l="وصل">${t.arr?`<span class="t">${hour.format(new Date(t.arr))}${an!==d?`<small>${an}</small>`:''}</span>`:'<span class="st way">في الطريق</span>'}</td>
   <td data-l="المدة"><span class="t">${t.arr?'':'بقاله '}${span(t.dep,t.arr||stamp())}</span></td></tr>`}),'مفيش رحلات في الفترة دي','اختار فترة أو سائق تاني.');
@@ -507,7 +472,7 @@ function draw(){
  $('ds').textContent=!S.drivers.length?'لسه مفيش سائقين':free.length?count(free.length,'سائق واحد متاح','سائقين متاحين','سائقين متاحين','سائق متاح')+' دلوقتي':'كل السائقين في الطريق';
  $('ts').textContent=out.length?count(out.length,'رحلة واحدة','رحلتين','رحلات','رحلة')+' في الطريق دلوقتي':'مفيش رحلات في الطريق دلوقتي';
  put('dc',free.map(()=>`<div class="unit">${car()}</div>`).join('')||'<p class="empty">الجراج فاضي</p>');
- put('tc',out.map(t=>`<div class="unit"><span class="tag">${esc(nameOf(t))}</span>${car()}</div>`).join('')||'<p class="empty">الطريق فاضي</p>');
+ put('tc',out.map(lane).join('')||'<p class="empty">مفيش لوري على الطريق. سجّل رحلة وهتظهر هنا.</p>');intro=false;
 
  const db=S.drivers.filter(d=>hit(d.name,d.phone)),dby={all:db,free:db.filter(d=>!openTrip(d.id)),way:db.filter(d=>openTrip(d.id))};
  $('dtabs').innerHTML=tabsOf('dtab',dtab,[['all','الكل',dby.all.length],['free','متاح',dby.free.length],['way','في الطريق',dby.way.length]]);
@@ -531,7 +496,7 @@ function draw(){
   (shown.t=[...by[tab]].sort((a,b)=>b.dep.localeCompare(a.dep))).map(t=>{const dn=dayName(t.dep),g=dn!==last?`<tr class="day"><td colspan="6">${dn}</td></tr>`:'';last=dn;
   const an=t.arr&&dayName(t.arr);return g+`<tr>
   <td class="wide"><span class="who">${av(nameOf(t))}${esc(nameOf(t))}</span></td>
-  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i>${t.arr?'':car()}</i><span>${esc(t.to)}</span></div></td>
+  <td class="wide"><div class="path ${t.arr?'':'on'}"><span>${esc(t.from)}</span><i></i><span>${esc(t.to)}</span></div></td>
   <td data-l="خرج"><span class="t">${hour.format(new Date(t.dep))}</span></td>
   <td data-l="وصل" class="${t.arr?'':'go4'}">${t.arr?`<span class="t">${hour.format(new Date(t.arr))}${an!==dn?`<small>${an}</small>`:''}</span>`:`<button class="arr" data-act="arrive" data-id="${esc(t.id)}">وصل دلوقتي</button>`}</td>
   <td data-l="الحالة والمدة" class="fit">${t.arr?'<span class="st ok">وصل</span>':'<span class="st way">في الطريق</span>'}<small>${t.arr?'في':'بقاله'} ${span(t.dep,t.arr||stamp())}</small></td>
@@ -551,7 +516,7 @@ function fillMe(){$('me-name').value=S.me.name;$('me-phone').value=S.me.phone;$(
 const menu=o=>{document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
 function route(){
  const h=location.hash.slice(1),n=['drivers','trips','log','users','account'].includes(h)?h:'drivers';
- if(n!==view)$('q').value='';view=n;
+ if(n!==view)$('q').value='';intro=n==='trips';view=n;
  for(const v of['drivers','trips','log','users','account'])$('v-'+v).hidden=v!==n;
  document.querySelectorAll('aside a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('findbox').hidden=n==='account';$('q').placeholder={trips:'ابحث بالسائق أو المدينة',users:'ابحث بالاسم أو الإيميل أو الصلاحية'}[n]||'ابحث بالاسم أو الموبايل';
